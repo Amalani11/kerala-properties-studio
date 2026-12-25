@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Kerala Properties Studio — Free, Malayalam-first local AI video editor for keralapropertystar.com. 5-min YouTube property tours, 2-min Shorts, live voice-to-caption B-roll pop-ups, and WhatsApp sales." />
+  <meta name="theme-color" content="#0f2942" />
+  <title>Kerala Properties Studio — Malayalam-First Real Estate Video Editor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Crect y='56' width='64' height='8' fill='%23c9a24b'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-size='24' font-weight='800' fill='%23fff' text-anchor='middle'%3EKPS%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --navy: #0f2942;
+      --navy-hover: #173a5c;
+      --navy-soft: #eef3f8;
+      --gold: #b5892a;
+      --gold-bright: #c9a24b;
+      --gold-soft: #fbf6e8;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --wa-soft: #ecfdf5;
+      --danger: #dc2626;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--gold-bright);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    @media (max-width: 520px) {
+      .nav-tabs { width: 100%; justify-content: space-between; }
+      .nav-tab { padding: 7px 8px; font-size: 11.5px; flex: 1; text-align: center; }
+    }
+    .nav-tab:hover { color: var(--navy); }
+    .nav-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: var(--shadow-xs);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #876315;
+      border: 1px solid #eadbb2;
+      white-space: nowrap;
+    }
+    .status-chip.loaded {
+      background: var(--wa-soft);
+      color: var(--wa);
+      border-color: #bbf7d0;
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: panelIn 0.2s ease; }
+    @keyframes panelIn { from { opacity: 0.6; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.92fr);
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+    }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 860px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      padding: 18px;
+    }
+    .card + .card { margin-top: 16px; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s, transform 0.08s;
+      user-select: none;
+    }
+    .btn:hover { background: var(--surface-subtle); border-color: #94a3b8; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-navy:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: #9c7420; border-color: #9c7420; }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      border-color: var(--wa);
+    }
+    .btn-wa:hover { background: var(--wa-hover); border-color: var(--wa-hover); }
+    .btn-sm { font-size: 11.5px; padding: 6px 10px; border-radius: 7px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* File Hit Area (mobile-safe invisible file input overlay) */
+    .file-hit-area {
+      position: relative;
+      display: inline-flex;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .file-hit-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 0;
+    }
+    .upload-drop {
+      position: relative;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .upload-drop:hover, .upload-drop.dragover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+    .upload-info strong { display: block; font-size: 13px; color: var(--navy); }
+    .upload-info span { font-size: 11.5px; color: var(--ink-soft); }
+
+    /* Stage / Preview Monitor */
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button[data-active="true"] {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow-xs);
+    }
+    .stage-wrap {
+      background: #0b1420;
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .stage-wrap canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 500px;
+      border-radius: 7px;
+      background: #0b1420;
+    }
+    .stage-wrap.portrait canvas {
+      max-height: 490px;
+      width: auto;
+    }
+    @media (max-width: 640px) {
+      .stage-wrap { padding: 4px; min-height: 0; }
+      .stage-wrap:not(.portrait) canvas { width: 100%; height: auto; }
+    }
+    .transport {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .seek-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--navy);
+      height: 6px;
+      cursor: pointer;
+    }
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Export Bar */
+    .export-grid {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .export-grid { grid-template-columns: 1fr; } }
+    .export-progress {
+      margin-top: 10px;
+      background: var(--navy-soft);
+      border: 1px solid #d5e1ee;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: none;
+    }
+    .export-progress.active { display: block; }
+    .progress-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar > div {
+      height: 100%;
+      width: 0%;
+      background: var(--navy);
+      transition: width 0.15s linear;
+    }
+
+    /* Smart Pop-Up Chips / Timeline */
+    .trigger-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .popup-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .popup-chip:hover { background: var(--gold-soft); border-color: var(--gold-bright); }
+    .popup-chip .t { font-family: var(--font-mono); font-size: 10px; color: var(--ink-soft); }
+    .popup-chip .x {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .popup-chip .x:hover { color: var(--danger); }
+
+    /* Form Inputs */
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1);
+    }
+    .textarea { resize: vertical; line-height: 1.5; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .full-span { grid-column: 1 / -1; }
+
+    /* Style Swatch Selector */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .style-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .style-card[data-active="true"] {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+      box-shadow: 0 0 0 1px var(--navy);
+    }
+    .swatch-bar {
+      height: 8px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+    .style-card strong { display: block; font-size: 11.5px; color: var(--navy); }
+    .style-card span { display: block; font-size: 10px; color: var(--ink-soft); }
+
+    /* Caption Cue List */
+    .cue-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .cue-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      background: var(--surface-subtle);
+      display: grid;
+      gap: 5px;
+    }
+    .cue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .cue-top input[type="number"] {
+      width: 62px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #fff;
+    }
+
+    /* Quick Triggers */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 520px) { .quick-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Thumbnail Canvas */
+    .thumb-wrap {
+      background: #0b1420;
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .thumb-wrap canvas {
+      max-width: 100%;
+      max-height: 380px;
+      border-radius: 6px;
+    }
+
+    /* Helper Hint */
+    .hint {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      line-height: 1.45;
+    }
+    .listening-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .listening-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dc2626;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* Title Option List */
+    .title-opt {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+    .title-opt:hover { border-color: var(--navy); background: var(--navy-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mono { font-family: var(--font-mono); }
+    .badge-over { color: var(--danger); font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">KPS</div>
+        <div style="min-width:0;">
+          <div class="brand-title">Kerala Properties Studio</div>
+          <div class="brand-sub">മലയാളം-First • 5m YT &amp; 2m Shorts</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Editor Sections">
+        <button type="button" class="nav-tab" role="tab" data-tab="studio" aria-selected="true">Studio</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="property" aria-selected="false">Property</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="thumbnail" aria-selected="false">Thumbnail</button>
+        <button type="button" class="nav-tab" role="tab" data-tab="whatsapp" aria-selected="false">WhatsApp</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="mediaBadge" class="status-chip">Sample Tour Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== TAB 1: STUDIO ==================== -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- LEFT: MONITOR & EXPORT -->
+        <div>
+          <div class="card">
+            <!-- Upload Bar -->
+            <div id="uploadDrop" class="upload-drop">
+              <div class="upload-info">
+                <strong>Upload Raw Property Video</strong>
+                <span>MP4, MOV, or WebM • Stays 100% private on your phone or PC</span>
+              </div>
+              <div class="btn-row">
+                <div class="file-hit-area btn btn-navy btn-sm">
+                  <span>Choose Video</span>
+                  <input id="videoFileInput" type="file" accept="video/*" class="file-hit-input" aria-label="Upload raw property video" />
+                </div>
+                <button id="useSampleBtn" type="button" class="btn btn-sm">Sample 5-Min Villa</button>
+              </div>
+            </div>
+
+            <!-- Format & Caption Language Controls -->
+            <div class="stage-toolbar">
+              <div class="seg" role="group" aria-label="Video format">
+                <button type="button" data-format="16:9" data-active="true">16:9 Video (5 min)</button>
+                <button type="button" data-format="9:16" data-active="false">9:16 Short (2 min)</button>
+              </div>
+              <div class="seg" role="group" aria-label="Caption language">
+                <button type="button" data-cap-lang="both" data-active="true">EN + മലയാളം</button>
+                <button type="button" data-cap-lang="en" data-active="false">EN</button>
+                <button type="button" data-cap-lang="ml" data-active="false">മലയാളം</button>
+                <button type="button" data-cap-lang="off" data-active="false">Off</button>
+              </div>
+            </div>
+
+            <!-- Live Canvas Monitor -->
+            <div id="stageWrap" class="stage-wrap">
+              <canvas id="previewCanvas" width="960" height="540" aria-label="Live video editor preview"></canvas>
+            </div>
+
+            <!-- Transport Controls -->
+            <div class="transport">
+              <div class="transport-row">
+                <button id="playBtn" type="button" class="btn btn-navy">Play Preview</button>
+                <button id="playVoBtn" type="button" class="btn btn-sm">Play + Voiceover</button>
+                <button id="restartBtn" type="button" class="btn btn-sm">Restart</button>
+                <span style="flex:1;"></span>
+                <select id="musicSelect" class="select" style="width:auto; padding:6px 9px; font-size:12px;" aria-label="Background music">
+                  <option value="corporate" selected>Music: Executive Pad</option>
+                  <option value="luxury">Music: Luxury Warm</option>
+                  <option value="minimal">Music: Soft Minimal</option>
+                  <option value="off">Music: Off</option>
+                </select>
+                <label style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:var(--ink-muted); white-space:nowrap;">
+                  <input id="origAudioToggle" type="checkbox" checked /> Orig Audio
+                </label>
+              </div>
+
+              <div class="seek-wrap">
+                <input id="seekSlider" type="range" min="0" max="300" step="0.1" value="0" aria-label="Video timeline seek" />
+                <span id="timeReadout" class="time-readout">00:00 / 05:00</span>
+              </div>
+            </div>
+
+            <!-- Smart Pop-Up Timeline Chips -->
+            <div class="mt-3">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:11.5px; font-weight:700; color:var(--navy);">Smart Pop-Up Animations on Timeline (tap to preview)</span>
+                <span id="popupCountLabel" style="font-size:11px; color:var(--ink-soft);">0 triggers</span>
+              </div>
+              <div id="popupChipStrip" class="trigger-strip"></div>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="export-grid">
+              <button id="export169Btn" type="button" class="btn btn-navy">Export 16:9 YouTube (5m avg)</button>
+              <button id="export916Btn" type="button" class="btn btn-gold">Export 9:16 Short (≤ 2m)</button>
+              <button id="exportSrtBtn" type="button" class="btn">Download .SRT Captions</button>
+            </div>
+            <div id="exportProgress" class="export-progress">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                <strong id="exportLabel">Preparing export...</strong>
+                <button id="cancelExportBtn" type="button" class="btn btn-sm">Cancel</button>
+              </div>
+              <div class="progress-bar"><div id="exportBar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SPEAK -> B-ROLL, CAPTIONS & POP-UPS + STYLE -->
+        <div>
+          <!-- STEP 1: Speak / Paste -> Auto B-Roll, Captions & Pop-Ups -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h1 class="card-title" style="font-size:15.5px;">സംസാരിക്കൂ → മലയാളം Captions, B-Roll &amp; Pop-Ups</h1>
+                <p class="card-desc">"കിച്ചൻ" അല്ലെങ്കിൽ "3,500 സ്ക്വയർ ഫീറ്റ്" പറഞ്ഞാൽ ഉടൻ Pop-Up Animation വരും.</p>
+              </div>
+              <span id="listenBadge" class="listening-pill hidden"><span class="listening-dot"></span><span id="listenText">Listening...</span></span>
+            </div>
+
+            <div class="btn-row" style="margin-bottom:8px;">
+              <div class="seg" role="group" aria-label="Speech recognition language">
+                <button type="button" data-speech-lang="ml-IN" data-active="true">മലയാളം</button>
+                <button type="button" data-speech-lang="en-IN" data-active="false">English</button>
+              </div>
+              <button id="captureVideoVoiceBtn" type="button" class="btn btn-navy btn-sm" style="flex:1;">വീഡിയോയിൽ നിന്ന് ശബ്ദം എടുക്കൂ</button>
+              <button id="micOnlyBtn" type="button" class="btn btn-sm">Mic Only</button>
+            </div>
+
+            <textarea id="transcriptInput" class="textarea" rows="4" placeholder="അല്ലെങ്കിൽ സംസാരിച്ചത് ഇവിടെ ടൈപ്പ്/പേസ്റ്റ് ചെയ്യൂ... ഉദാഹരണം: തൃപ്പൂണിത്തുറയിൽ വെരിഫൈ ചെയ്ത 4 BHK വില്ല. 8.4 സെന്റിൽ 3,500 സ്ക്വയർ ഫീറ്റ് വീട്. ഇതാണ് മോഡുലാർ കിച്ചൻ. വിശാലമായ ലിവിംഗ് ഹാൾ. വില 1.45 കോടി."></textarea>
+
+            <div class="btn-row mt-2">
+              <button id="applyTranscriptBtn" type="button" class="btn btn-gold" style="flex:1;">Captions &amp; Pop-Ups ഉണ്ടാക്കൂ</button>
+              <button id="loadDemoSpeechBtn" type="button" class="btn btn-sm">മലയാളം Demo</button>
+              <button id="loadDemoEnBtn" type="button" class="btn btn-sm">EN Demo</button>
+            </div>
+
+            <div class="hint mt-2">
+              <strong>Browser note:</strong> Built-in free voice recognition listens via your mic while the video plays aloud (best in Chrome on Android, മലയാളം selected). No paid APIs — paste text anytime as a fast backup.
+            </div>
+
+            <div class="mt-3">
+              <div style="font-size:11.5px; font-weight:700; color:var(--ink-muted); margin-bottom:6px;">One-Tap Pop-Up Triggers (ഇപ്പോഴത്തെ സമയത്ത് ചേർക്കൂ)</div>
+              <div class="quick-grid">
+                <button type="button" class="btn btn-sm" data-quick-pop="kitchen">കിച്ചൻ / Kitchen</button>
+                <button type="button" class="btn btn-sm" data-quick-pop="sqft">3,500 Sq.Ft.</button>
+                <button type="button" class="btn btn-sm" data-quick-pop="plot">8.4 സെന്റ്</button>
+                <button type="button" class="btn btn-sm" data-quick-pop="bedroom">4 BHK സ്യൂട്ട്</button>
+                <button type="button" class="btn btn-sm" data-quick-pop="price">വില / Price</button>
+                <button type="button" class="btn btn-sm" data-quick-pop="location">ലൊക്കേഷൻ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Professional Business Style -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Business Slide Style &amp; Overlay</h2>
+              <label style="font-size:11.5px; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input id="autoBrollToggle" type="checkbox" checked /> Auto B-Roll Slides
+              </label>
+            </div>
+
+            <div class="style-grid">
+              <button type="button" class="style-card" data-style="execwhite" data-active="true">
+                <div class="swatch-bar" style="background:linear-gradient(90deg,#ffffff 0%,#0f2942 55%,#c9a24b 100%);"></div>
+                <strong>Executive White</strong>
+                <span>White • Navy • Gold</span>
+              </button>
+              <button type="button" class="style-card" data-style="midnight" data-active="false">
+                <div class="swatch-bar" style="background:linear-gradient(90deg,#0b1f33 0%,#143757 60%,#c9a24b 100%);"></div>
+                <strong>Midnight Navy</strong>
+                <span>Luxury Navy • Gold</span>
+              </button>
+              <button type="button" class="style-card" data-style="emerald" data-active="false">
+                <div class="swatch-bar" style="background:linear-gradient(90deg,#ffffff 0%,#047857 60%,#10b981 100%);"></div>
+                <strong>Emerald Deal</strong>
+                <span>White • Sales Green</span>
+              </button>
+            </div>
+
+            <div class="form-grid mt-3">
+              <div class="field full-span">
+                <label for="overlayBannerInput">Top Text Overlay Banner</label>
+                <input id="overlayBannerInput" type="text" class="input" value="വെരിഫൈ ചെയ്ത പ്രോപ്പർട്ടി • സൈറ്റ് വിസിറ്റ്" />
+              </div>
+              <div class="field">
+                <label for="capSizeSlider">Caption Size (<span id="capSizeVal">100%</span>)</label>
+                <input id="capSizeSlider" type="range" min="0.75" max="1.4" step="0.05" value="1" />
+              </div>
+              <div class="field">
+                <label for="gradeSelect">Color Look</label>
+                <select id="gradeSelect" class="select">
+                  <option value="natural" selected>Crisp Natural</option>
+                  <option value="bright">Bright Daylight</option>
+                  <option value="warm">Warm Luxury</option>
+                  <option value="contrast">Executive Contrast</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="btn-row mt-2" style="font-size:11.5px;">
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input id="showBannerToggle" type="checkbox" checked /> Top Banner</label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input id="showLowerThirdToggle" type="checkbox" checked /> Lower-Third</label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input id="showIntroOutroToggle" type="checkbox" checked /> Intro &amp; Outro Slides</label>
+              <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;"><input id="showIdToggle" type="checkbox" checked /> Property ID</label>
+            </div>
+          </div>
+
+          <!-- STEP 3: Caption Cue Editor -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Caption Track</h2>
+              <div class="btn-row">
+                <button id="addCueBtn" type="button" class="btn btn-sm">+ Cue</button>
+                <button id="resetCuesBtn" type="button" class="btn btn-sm">Auto-Fill</button>
+              </div>
+            </div>
+            <div id="cueList" class="cue-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PROPERTY & SCRIPT ==================== -->
+    <section id="tab-property" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Property &amp; Brand Details</h2>
+            <span class="mono" id="idPreview" style="font-size:12px; font-weight:800; color:var(--navy);">KPS-3480</span>
+          </div>
+          <div class="form-grid">
+            <div class="field full-span">
+              <label for="propTitle">Property Headline</label>
+              <input id="propTitle" type="text" class="input" value="Luxury 4 BHK Contemporary Villa" />
+            </div>
+            <div class="field">
+              <label for="propId">Property ID</label>
+              <input id="propId" type="text" class="input mono" value="KPS-3480" />
+            </div>
+            <div class="field">
+              <label for="propType">Property Type</label>
+              <select id="propType" class="select">
+                <option value="villa" selected>House / Villa</option>
+                <option value="apartment">Apartment / Flat</option>
+                <option value="plot">Residential Plot</option>
+                <option value="commercial">Commercial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="propSqft">Built-Up Area (Sq.Ft.)</label>
+              <input id="propSqft" type="number" class="input" value="3500" />
+            </div>
+            <div class="field">
+              <label for="propCents">Land Area (Cents)</label>
+              <input id="propCents" type="number" step="0.1" class="input" value="8.4" />
+            </div>
+            <div class="field">
+              <label for="propPrice">Price</label>
+              <input id="propPrice" type="text" class="input" value="1.45" />
+            </div>
+            <div class="field">
+              <label for="propPriceUnit">Price Unit</label>
+              <select id="propPriceUnit" class="select">
+                <option value="Crore" selected>Crore</option>
+                <option value="Lakhs">Lakhs</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="propBhk">Config (BHK)</label>
+              <input id="propBhk" type="text" class="input" value="4 BHK" />
+            </div>
+            <div class="field">
+              <label for="propFacing">Facing &amp; Road</label>
+              <input id="propFacing" type="text" class="input" value="East Facing • Tar Road" />
+            </div>
+            <div class="field">
+              <label for="propLocality">Locality</label>
+              <input id="propLocality" type="text" class="input" value="Kureekad, Tripunithura" />
+            </div>
+            <div class="field">
+              <label for="propDistrict">District</label>
+              <input id="propDistrict" type="text" class="input" value="Ernakulam" />
+            </div>
+            <div class="field full-span">
+              <label for="propAmenities">Amenities (comma-separated)</label>
+              <input id="propAmenities" type="text" class="input" value="Modular Kitchen, Car Parking, Solar Water, Borewell, Compound Wall, CCTV Security" />
+            </div>
+            <div class="field full-span">
+              <label for="propNearby">Nearby Landmarks</label>
+              <input id="propNearby" type="text" class="input" value="Tripunithura Metro 4 km • Infopark 9 km • Schools 1.5 km" />
+            </div>
+            <div class="field full-span">
+              <label for="propMapsUrl">Google Maps Location URL</label>
+              <div style="display:flex; gap:8px;">
+                <input id="propMapsUrl" type="url" class="input" value="https://maps.google.com/?q=Kureekad+Tripunithura+Kerala" />
+                <button id="buildMapBtn" type="button" class="btn btn-sm">Auto</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="brandWebsite">Website</label>
+              <input id="brandWebsite" type="text" class="input" value="keralapropertystar.com" />
+            </div>
+            <div class="field">
+              <label for="brandPhone1">Primary Phone / WhatsApp</label>
+              <input id="brandPhone1" type="tel" class="input mono" value="9895569656" />
+            </div>
+            <div class="field">
+              <label for="brandPhone2">Secondary Phone</label>
+              <input id="brandPhone2" type="tel" class="input mono" value="7907943996" />
+            </div>
+            <div class="field">
+              <label for="voVoiceSelect">Voiceover Narrator</label>
+              <select id="voVoiceSelect" class="select">
+                <option value="priya">Priya — Warm Female</option>
+                <option value="arjun">Arjun — Executive Male</option>
+                <option value="vikram">Vikram — Luxury Deep</option>
+                <option value="meera">Meera — Friendly Local</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Voiceover Script (5-Min Video &amp; 2-Min Short)</h2>
+              <div class="seg" role="group" aria-label="Script language">
+                <button type="button" data-script-lang="ml" data-active="true">മലയാളം</button>
+                <button type="button" data-script-lang="en" data-active="false">EN</button>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-bottom:8px;">
+              <select id="scriptFormatSelect" class="select" style="width:auto; flex:1;" aria-label="Script length">
+                <option value="5min" selected>5-Min Full YouTube Tour</option>
+                <option value="2min">2-Min YouTube Short / Status</option>
+              </select>
+              <button id="previewScriptVoBtn" type="button" class="btn btn-navy btn-sm">Preview Voice</button>
+              <button id="stopVoBtn" type="button" class="btn btn-sm hidden">Stop</button>
+              <button id="syncScriptBtn" type="button" class="btn btn-gold btn-sm">Send to Video</button>
+            </div>
+            <textarea id="scriptOutput" class="textarea" rows="10"></textarea>
+            <div class="btn-row mt-2">
+              <button id="copyScriptBtn" type="button" class="btn btn-sm">Copy Script</button>
+              <button id="regenSeoBtn" type="button" class="btn btn-sm">Refresh SEO</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">YouTube Title &amp; SEO Description</h2>
+              <span style="font-size:11.5px; color:var(--ink-soft);">Length: <span id="ytTitleLen">0</span>/100</span>
+            </div>
+            <div id="titleOptions" style="display:grid; gap:6px; margin-bottom:10px;"></div>
+            <div class="field">
+              <label for="ytTitleInput">Selected Title</label>
+              <div style="display:flex; gap:8px;">
+                <input id="ytTitleInput" type="text" class="input" />
+                <button id="copyTitleBtn" type="button" class="btn btn-sm">Copy</button>
+              </div>
+            </div>
+            <div class="field mt-2">
+              <label for="ytDescOutput">Description (with Specs, Amenities, Maps &amp; Phone Numbers)</label>
+              <textarea id="ytDescOutput" class="textarea mono" rows="8" style="font-size:11.5px;"></textarea>
+            </div>
+            <div class="btn-row mt-2">
+              <button id="copyDescBtn" type="button" class="btn btn-navy btn-sm">Copy Description</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: THUMBNAIL ==================== -->
+    <section id="tab-thumbnail" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Thumbnail Preview</h2>
+            <div class="seg" role="group" aria-label="Thumbnail aspect ratio">
+              <button type="button" data-thumb-ratio="16:9" data-active="true">16:9 YouTube</button>
+              <button type="button" data-thumb-ratio="9:16" data-active="false">9:16 Short Cover</button>
+            </div>
+          </div>
+          <div class="thumb-wrap">
+            <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+          </div>
+          <div class="btn-row mt-3">
+            <button id="downloadThumbBtn" type="button" class="btn btn-navy">Download PNG Thumbnail</button>
+            <button id="grabVideoFrameBtn" type="button" class="btn btn-sm">Grab Current Video Frame</button>
+            <div class="file-hit-area btn btn-sm">
+              <span>Upload Photo</span>
+              <input id="thumbPhotoInput" type="file" accept="image/*" class="file-hit-input" aria-label="Upload custom thumbnail photo" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Customize Cover</h2>
+            <button id="autoThumbBtn" type="button" class="btn btn-sm">Auto-Fill</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="thumbBadge">Top Badge</label>
+              <input id="thumbBadge" type="text" class="input" value="FOR SALE" />
+            </div>
+            <div class="field">
+              <label for="thumbScene">Sample Backdrop</label>
+              <select id="thumbScene" class="select">
+                <option value="0" selected>Twilight Villa Exterior</option>
+                <option value="1">Modern Modular Kitchen</option>
+                <option value="2">Double-Height Living Room</option>
+                <option value="3">Master Bedroom Suite</option>
+                <option value="4">Evening Driveway &amp; Plot</option>
+              </select>
+            </div>
+            <div class="field full-span">
+              <label for="thumbHeadline">Main Headline</label>
+              <input id="thumbHeadline" type="text" class="input" value="4 BHK LUXURY VILLA" />
+            </div>
+            <div class="field full-span">
+              <label for="thumbSub">Malayalam / Spec Subtitle</label>
+              <input id="thumbSub" type="text" class="input" value="3,500 Sq.Ft. • Kureekad, Tripunithura" />
+            </div>
+            <div class="field full-span">
+              <label>Business Slide Style (Synced with Studio)</label>
+              <div class="style-grid">
+                <button type="button" class="style-card" data-style="execwhite" data-active="true">
+                  <div class="swatch-bar" style="background:linear-gradient(90deg,#ffffff 0%,#0f2942 55%,#c9a24b 100%);"></div>
+                  <strong>Executive White</strong>
+                </button>
+                <button type="button" class="style-card" data-style="midnight" data-active="false">
+                  <div class="swatch-bar" style="background:linear-gradient(90deg,#0b1f33 0%,#143757 60%,#c9a24b 100%);"></div>
+                  <strong>Midnight Navy</strong>
+                </button>
+                <button type="button" class="style-card" data-style="emerald" data-active="false">
+                  <div class="swatch-bar" style="background:linear-gradient(90deg,#ffffff 0%,#047857 60%,#10b981 100%);"></div>
+                  <strong>Emerald Deal</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="hint mt-3">
+            The thumbnail automatically matches your chosen <strong>Business Slide Style</strong> (Executive White, Midnight Navy, or Emerald Deal) and displays <strong>keralapropertystar.com</strong>, your Property ID, price, and primary phone number cleanly with zero sample watermarks.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: WHATSAPP SALES ==================== -->
+    <section id="tab-whatsapp" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">WhatsApp Sales Strategy Kit</h2>
+            <div class="btn-row">
+              <div class="seg" role="group" aria-label="WhatsApp message language">
+                <button type="button" data-wa-lang="ml" data-active="true">മലയാളം</button>
+                <button type="button" data-wa-lang="en" data-active="false">EN</button>
+              </div>
+              <div class="seg" role="group" aria-label="WhatsApp template">
+                <button type="button" data-wa-tpl="pitch" data-active="true">Buyer Pitch</button>
+                <button type="button" data-wa-tpl="followup" data-active="false">Hot Follow-Up</button>
+                <button type="button" data-wa-tpl="status" data-active="false">Status Teaser</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="waYtUrl">Optional YouTube Video / Short Link</label>
+            <input id="waYtUrl" type="url" class="input" placeholder="Paste YouTube URL after uploading..." />
+          </div>
+          <div class="field mt-2">
+            <label for="waMessageOutput">Ready-to-Send Sales Message</label>
+            <textarea id="waMessageOutput" class="textarea" rows="12"></textarea>
+          </div>
+          <div class="btn-row mt-2">
+            <button id="copyWaBtn" type="button" class="btn btn-navy">Copy Message</button>
+            <button id="nativeShareBtn" type="button" class="btn btn-wa">Share Video / Cover + Text</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;">Direct Click-to-Chat Dispatch</h2>
+            <div class="form-grid">
+              <a id="waLink1" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Send to 98955 69656</a>
+              <a id="waLink2" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Send to 79079 43996</a>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <input id="waBuyerPhone" type="tel" class="input mono" placeholder="Buyer WhatsApp (e.g. 9847012345)" />
+              <button id="sendBuyerWaBtn" type="button" class="btn btn-wa">Send</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:8px;">3-Step WhatsApp Deal Closing Funnel</h2>
+            <ol style="margin:0; padding-left:18px; font-size:12.5px; color:var(--ink-muted); display:grid; gap:8px;">
+              <li><strong>Hook on Status / Reels (≤ 2 min):</strong> Export the <strong>9:16 Short</strong> with the <em>Status Teaser</em> message so buyers reply with your Property ID (e.g. <code>KPS-3480</code>).</li>
+              <li><strong>Send Proof Fast (5-min tour):</strong> Reply immediately with the <strong>Buyer Pitch</strong> + full <strong>16:9 YouTube</strong> link and Google Maps pin — builds instant trust.</li>
+              <li><strong>Lock Site Visit:</strong> Follow up 24 hours later using the <strong>Hot Follow-Up</strong> template offering 2 exact viewing slots this weekend.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // ==================== STATE ====================
+    const $ = (id) => document.getElementById(id);
+    const DEFAULT_TOUR_SEC = 300; // 5 minutes average YouTube tour
+    const SHORT_MAX_SEC = 120;    // 2 minutes max Shorts target
+
+    const STYLES = {
+      execwhite: {
+        name: "Executive White",
+        isLight: true,
+        bgCard: "rgba(255,255,255,0.97)",
+        bgSlide1: "#ffffff",
+        bgSlide2: "#f1f5f9",
+        primary: "#0f2942",
+        accent: "#b5892a",
+        accentBright: "#c9a24b",
+        text: "#0f2942",
+        muted: "#475569",
+        border: "rgba(15,41,66,0.14)",
+        btnText: "#ffffff",
+        outroGrad1: "#ffffff",
+        outroGrad2: "#eef3f8",
+        outroSub: "#334155",
+        mlTint: "#856013"
+      },
+      midnight: {
+        name: "Midnight Navy",
+        isLight: false,
+        bgCard: "rgba(11,31,51,0.95)",
+        bgSlide1: "#0b1f33",
+        bgSlide2: "#143757",
+        primary: "#c9a24b",
+        accent: "#c9a24b",
+        accentBright: "#e3c57c",
+        text: "#ffffff",
+        muted: "#cbd5e1",
+        border: "rgba(201,162,75,0.48)",
+        btnText: "#0b1f33",
+        outroGrad1: "#0b1f33",
+        outroGrad2: "#143757",
+        outroSub: "#e2e8f0",
+        mlTint: "#fde68a"
+      },
+      emerald: {
+        name: "Emerald Deal",
+        isLight: true,
+        bgCard: "rgba(255,255,255,0.97)",
+        bgSlide1: "#ffffff",
+        bgSlide2: "#ecfdf5",
+        primary: "#047857",
+        accent: "#059669",
+        accentBright: "#10b981",
+        text: "#064e3b",
+        muted: "#334155",
+        border: "rgba(4,120,87,0.18)",
+        btnText: "#ffffff",
+        outroGrad1: "#ffffff",
+        outroGrad2: "#ecfdf5",
+        outroSub: "#334155",
+        mlTint: "#047857"
+      }
+    };
+
+    const VOICES = {
+      priya:  { name: "Priya",  label: "Warm Female Host", rate: 0.98, pitch: 1.08, prefer: /female|veena|heera|lekha|samantha|google/i },
+      arjun:  { name: "Arjun",  label: "Executive Male",   rate: 0.96, pitch: 0.92, prefer: /male|rishi|daniel|alex/i },
+      vikram: { name: "Vikram", label: "Luxury Deep",      rate: 0.90, pitch: 0.82, prefer: /male|rishi|daniel|david/i },
+      meera:  { name: "Meera",  label: "Friendly Local",   rate: 1.02, pitch: 1.14, prefer: /female|veena|heera|tessa|karen/i }
+    };
+
+    const state = {
+      usingDemo: true,
+      videoUrl: "",
+      videoDuration: DEFAULT_TOUR_SEC,
+      format: "16:9",
+      captionLang: "both",
+      speechLang: "ml-IN",
+      styleKey: "execwhite",
+      grade: "natural",
+      music: "corporate",
+      origAudio: true,
+      autoBroll: true,
+      showBanner: true,
+      showLowerThird: true,
+      showIntroOutro: true,
+      showId: true,
+      capSize: 1.0,
+      overlayBanner: "വെരിഫൈ ചെയ്ത പ്രോപ്പർട്ടി • സൈറ്റ് വിസിറ്റ്",
+      waTpl: "pitch",
+      waLang: "ml",
+      scriptLang: "ml",
+      scriptFormat: "5min",
+      thumbRatio: "16:9",
+      thumbScene: 0,
+      thumbImg: null,
+      grabbedThumb: null,
+      playing: false,
+      playTime: 0,
+      lastTick: 0,
+      rafId: null,
+      exporting: false,
+      cancelExport: false,
+      lastExportBlob: null,
+      lastExportName: "",
+      property: {
+        title: "Luxury 4 BHK Contemporary Villa",
+        id: "KPS-3480",
+        type: "villa",
+        sqft: "3500",
+        cents: "8.4",
+        price: "1.45",
+        priceUnit: "Crore",
+        bhk: "4 BHK",
+        facing: "East Facing • Tar Road",
+        locality: "Kureekad, Tripunithura",
+        district: "Ernakulam",
+        amenities: "Modular Kitchen, Car Parking, Solar Water, Borewell, Compound Wall, CCTV Security",
+        nearby: "Tripunithura Metro 4 km • Infopark 9 km • Schools 1.5 km",
+        mapsUrl: "https://maps.google.com/?q=Kureekad+Tripunithura+Kerala"
+      },
+      brand: {
+        website: "keralapropertystar.com",
+        phone1: "9895569656",
+        phone2: "7907943996"
+      },
+      voiceKey: "priya",
+      captions: [],
+      popups: [] // { id, type, start, end, title, value, numTarget, subtitle, badge }
+    };
+
+    const srcVideo = document.createElement("video");
+    srcVideo.playsInline = true;
+    srcVideo.preload = "metadata";
+    srcVideo.crossOrigin = "anonymous";
+
+    const previewCanvas = $("previewCanvas");
+    const pCtx = previewCanvas.getContext("2d");
+    const thumbCanvas = $("thumbCanvas");
+    const tCtx = thumbCanvas.getContext("2d");
+
+    // ==================== UTILITIES ====================
+    function showToast(msg, ms = 3000) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), ms);
+    }
+
+    function fmtTime(sec) {
+      sec = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function fmtPhone(p) {
+      const d = String(p || "").replace(/\D/g, "").slice(-10);
+      return d.length === 10 ? `${d.slice(0, 5)} ${d.slice(5)}` : String(p || "");
+    }
+
+    function waDigits(p) {
+      const d = String(p || "").replace(/\D/g, "");
+      if (d.length === 10) return "91" + d;
+      return d;
+    }
+
+    function priceShort() {
+      const u = state.property.priceUnit === "Crore" ? "Cr" : "L";
+      return `₹${state.property.price || "0"} ${u}`;
+    }
+
+    function areaLine() {
+      const pr = state.property;
+      if (pr.type === "plot") return `${pr.cents || 0} Cents`;
+      const parts = [];
+      if (pr.bhk) parts.push(pr.bhk);
+      if (pr.sqft) parts.push(`${Number(pr.sqft).toLocaleString()} sq.ft.`);
+      if (pr.cents) parts.push(`${pr.cents} cent`);
+      return parts.join(" • ");
+    }
+
+    function activeDuration() {
+      if (state.format === "9:16") return Math.min(state.videoDuration, SHORT_MAX_SEC);
+      return state.videoDuration;
+    }
+
+    function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+    function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * Math.max(0, x)); }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function wrapLines(ctx, text, maxW, maxLines = 2) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      const lines = [];
+      let cur = "";
+      for (const wd of words) {
+        const test = cur ? cur + " " + wd : wd;
+        if (ctx.measureText(test).width <= maxW) cur = test;
+        else {
+          if (cur) lines.push(cur);
+          cur = wd;
+          if (lines.length === maxLines - 1) break;
+        }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur);
+      return lines;
+    }
+
+    function gradeFilter() {
+      if (state.grade === "bright") return "brightness(1.08) contrast(1.04) saturate(1.06)";
+      if (state.grade === "warm") return "brightness(1.03) contrast(1.05) saturate(1.1) sepia(0.08)";
+      if (state.grade === "contrast") return "brightness(1.01) contrast(1.13) saturate(1.08)";
+      return "none";
+    }
+
+    // ==================== VECTOR ICONS (ZERO EMOJIS ON CANVAS) ====================
+    function drawIcon(ctx, kind, cx, cy, sz, col) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = Math.max(1.5, sz * 0.1);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const r = sz * 0.44;
+      if (kind === "kitchen") {
+        // Minimal kitchen island + range hood + cabinet elevation
+        ctx.strokeRect(-r, -r * 0.1, r * 2, r * 0.9);
+        ctx.beginPath(); ctx.moveTo(-r * 0.35, -r * 0.1); ctx.lineTo(-r * 0.35, r * 0.8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r * 0.35, -r * 0.1); ctx.lineTo(r * 0.35, r * 0.8); ctx.stroke();
+        // Range hood
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.5, -r * 0.52);
+        ctx.lineTo(r * 0.5, -r * 0.52);
+        ctx.lineTo(r * 0.22, -r * 0.82);
+        ctx.lineTo(-r * 0.22, -r * 0.82);
+        ctx.closePath();
+        ctx.stroke();
+        // Burners
+        ctx.beginPath(); ctx.moveTo(-r * 0.72, -r * 0.25); ctx.lineTo(-r * 0.42, -r * 0.25); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r * 0.42, -r * 0.25); ctx.lineTo(r * 0.72, -r * 0.25); ctx.stroke();
+      } else if (kind === "sqft") {
+        // Floor plan square + diagonal dimension arrows
+        ctx.strokeRect(-r, -r, r * 2, r * 2);
+        ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r * 0.2, 0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r * 0.2, -r); ctx.lineTo(r * 0.2, r * 0.35); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-r * 0.65, r * 0.65); ctx.lineTo(r * 0.65, -r * 0.65); ctx.stroke();
+      } else if (kind === "plot") {
+        // Lot boundary + corner pins
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.85, r * 0.55);
+        ctx.lineTo(-r * 0.6, -r * 0.7);
+        ctx.lineTo(r * 0.8, -r * 0.5);
+        ctx.lineTo(r * 0.9, r * 0.65);
+        ctx.closePath();
+        ctx.stroke();
+        [[-r * 0.85, r * 0.55], [-r * 0.6, -r * 0.7], [r * 0.8, -r * 0.5], [r * 0.9, r * 0.65]].forEach(([x, y]) => {
+          ctx.beginPath(); ctx.arc(x, y, sz * 0.08, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (kind === "bedroom") {
+        // Clean bed elevation
+        ctx.strokeRect(-r * 0.95, r * 0.05, r * 1.9, r * 0.55);
+        ctx.strokeRect(-r * 0.8, -r * 0.45, r * 0.65, r * 0.5);
+        ctx.strokeRect(r * 0.15, -r * 0.45, r * 0.65, r * 0.5);
+        ctx.beginPath(); ctx.moveTo(-r * 0.95, r * 0.6); ctx.lineTo(-r * 0.95, r * 0.88); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r * 0.95, r * 0.6); ctx.lineTo(r * 0.95, r * 0.88); ctx.stroke();
+      } else if (kind === "living") {
+        // Sofa silhouette
+        ctx.strokeRect(-r * 0.85, -r * 0.1, r * 1.7, r * 0.55);
+        ctx.strokeRect(-r * 1.0, r * 0.0, r * 0.25, r * 0.55);
+        ctx.strokeRect(r * 0.75, r * 0.0, r * 0.25, r * 0.55);
+        ctx.beginPath(); ctx.moveTo(-r * 0.65, -r * 0.1); ctx.lineTo(-r * 0.65, -r * 0.5); ctx.lineTo(r * 0.65, -r * 0.5); ctx.lineTo(r * 0.65, -r * 0.1); ctx.stroke();
+      } else if (kind === "price") {
+        // Shield / Rupee badge
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.95, 0, Math.PI * 2); ctx.stroke();
+        ctx.font = `800 ${Math.round(sz * 0.56)}px system-ui, sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("₹", 0, 1);
+      } else if (kind === "location") {
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.95);
+        ctx.bezierCurveTo(r * 0.95, r * 0.1, r * 0.95, -r * 0.95, 0, -r * 0.95);
+        ctx.bezierCurveTo(-r * 0.95, -r * 0.95, -r * 0.95, r * 0.1, 0, r * 0.95);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, -r * 0.25, r * 0.26, 0, Math.PI * 2); ctx.fill();
+      } else if (kind === "check") {
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.75, 0);
+        ctx.lineTo(-r * 0.18, r * 0.58);
+        ctx.lineTo(r * 0.78, -r * 0.52);
+        ctx.stroke();
+      } else {
+        // Default architectural home mark
+        ctx.beginPath();
+        ctx.moveTo(-r, r * 0.1);
+        ctx.lineTo(0, -r * 0.85);
+        ctx.lineTo(r, r * 0.1);
+        ctx.stroke();
+        ctx.strokeRect(-r * 0.68, r * 0.1, r * 1.36, r * 0.75);
+      }
+      ctx.restore();
+    }
+
+    // ==================== REALISTIC ARCHITECTURAL SAMPLE SCENES ====================
+    function drawArchitecturalScene(ctx, w, h, sceneIdx, lt = 0.2, showLabel = false) {
+      const dolly = 1 + lt * 0.05;
+      const pan = (lt - 0.5) * -14 * (w / 960);
+      ctx.save();
+      ctx.translate(w / 2 + pan, h / 2);
+      ctx.scale(dolly, dolly);
+      ctx.translate(-w / 2, -h / 2);
+
+      if (sceneIdx === 1) {
+        // Modern Modular Kitchen Interior
+        const wall = ctx.createLinearGradient(0, 0, 0, h);
+        wall.addColorStop(0, "#ece8e0"); wall.addColorStop(0.55, "#dfd8cb"); wall.addColorStop(1, "#b8ac98");
+        ctx.fillStyle = wall; ctx.fillRect(0, 0, w, h);
+        // Window with daylight
+        const wx = w * 0.56, wy = h * 0.14, ww = w * 0.34, wh = h * 0.36;
+        const sky = ctx.createLinearGradient(wx, wy, wx, wy + wh);
+        sky.addColorStop(0, "#c8e0f4"); sky.addColorStop(1, "#f2f7fc");
+        ctx.fillStyle = sky; ctx.fillRect(wx, wy, ww, wh);
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = Math.max(2, w * 0.004); ctx.strokeRect(wx, wy, ww, wh);
+        ctx.beginPath(); ctx.moveTo(wx + ww * 0.5, wy); ctx.lineTo(wx + ww * 0.5, wy + wh); ctx.stroke();
+        // Upper matte navy cabinets
+        ctx.fillStyle = "#162d46";
+        ctx.fillRect(w * 0.06, h * 0.12, w * 0.44, h * 0.23);
+        ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 2;
+        for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(w * (0.06 + i * 0.11), h * 0.12); ctx.lineTo(w * (0.06 + i * 0.11), h * 0.35); ctx.stroke(); }
+        // Warm under-cabinet LED glow
+        const led = ctx.createLinearGradient(0, h * 0.35, 0, h * 0.46);
+        led.addColorStop(0, "rgba(255,214,140,0.65)"); led.addColorStop(1, "rgba(255,214,140,0)");
+        ctx.fillStyle = led; ctx.fillRect(w * 0.06, h * 0.35, w * 0.44, h * 0.11);
+        // Marble backsplash & countertop
+        ctx.fillStyle = "#f8f7f4"; ctx.fillRect(w * 0.06, h * 0.35, w * 0.88, h * 0.16);
+        ctx.fillStyle = "#334155"; ctx.fillRect(w * 0.06, h * 0.51, w * 0.88, h * 0.22);
+        // Teak Kitchen Island
+        const ix = w * 0.18, iy = h * 0.56, iw = w * 0.64, ih = h * 0.30;
+        ctx.fillStyle = "rgba(15,23,42,0.2)"; ctx.fillRect(ix + 10, iy + ih - 4, iw, 16);
+        const wood = ctx.createLinearGradient(ix, iy, ix + iw, iy + ih);
+        wood.addColorStop(0, "#8c5a32"); wood.addColorStop(1, "#5c371c");
+        ctx.fillStyle = wood; ctx.fillRect(ix, iy, iw, ih);
+        // Vertical fluted slats
+        ctx.strokeStyle = "rgba(40,20,8,0.25)"; ctx.lineWidth = 2;
+        for (let x = ix + 18; x < ix + iw; x += 18) { ctx.beginPath(); ctx.moveTo(x, iy + 18); ctx.lineTo(x, iy + ih); ctx.stroke(); }
+        // White quartz waterfall top
+        ctx.fillStyle = "#f8fafc"; ctx.fillRect(ix - 8, iy - 12, iw + 16, 20);
+        // Pendant lights
+        [0.36, 0.50, 0.64].forEach(fx => {
+          ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(w * fx, 0); ctx.lineTo(w * fx, h * 0.22); ctx.stroke();
+          ctx.fillStyle = "#c9a24b"; ctx.beginPath(); ctx.arc(w * fx, h * 0.23, Math.max(8, w * 0.015), 0, Math.PI * 2); ctx.fill();
+          const glow = ctx.createRadialGradient(w * fx, h * 0.24, 2, w * fx, h * 0.24, w * 0.09);
+          glow.addColorStop(0, "rgba(255,222,150,0.45)"); glow.addColorStop(1, "rgba(255,222,150,0)");
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(w * fx, h * 0.24, w * 0.09, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (sceneIdx === 2) {
+        // Double-Height Living Room
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#e2e6ec"); bg.addColorStop(0.6, "#cbd2dc"); bg.addColorStop(1, "#8b8175");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        // Tall sunlit glass curtain wall
+        const gx = w * 0.42, gy = h * 0.08, gw = w * 0.52, gh = h * 0.62;
+        const outdoor = ctx.createLinearGradient(gx, gy, gx, gy + gh);
+        outdoor.addColorStop(0, "#bcdaf2"); outdoor.addColorStop(0.6, "#eaf4fc"); outdoor.addColorStop(1, "#a7c4a0");
+        ctx.fillStyle = outdoor; ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 4; ctx.strokeRect(gx, gy, gw, gh);
+        for (let i = 1; i < 3; i++) { ctx.beginPath(); ctx.moveTo(gx + (gw * i) / 3, gy); ctx.lineTo(gx + (gw * i) / 3, gy + gh); ctx.stroke(); }
+        // Diagonal sunbeam
+        ctx.fillStyle = "rgba(255,250,235,0.22)";
+        ctx.beginPath(); ctx.moveTo(gx, gy + gh); ctx.lineTo(gx + gw * 0.7, gy + gh); ctx.lineTo(w * 0.62, h); ctx.lineTo(w * 0.1, h); ctx.closePath(); ctx.fill();
+        // Teak accent wall
+        ctx.fillStyle = "#5c3b23"; ctx.fillRect(w * 0.05, h * 0.12, w * 0.30, h * 0.58);
+        // Modern Cream Sofa
+        ctx.fillStyle = "#f5f1ea"; roundRect(ctx, w * 0.14, h * 0.60, w * 0.52, h * 0.16, 12); ctx.fill();
+        ctx.fillStyle = "#e5dfd4"; roundRect(ctx, w * 0.16, h * 0.54, w * 0.48, h * 0.10, 8); ctx.fill();
+        // Coffee table
+        ctx.fillStyle = "#2b211a"; roundRect(ctx, w * 0.25, h * 0.78, w * 0.30, h * 0.06, 6); ctx.fill();
+        // Marble floor gloss
+        ctx.fillStyle = "rgba(255,255,255,0.16)"; ctx.fillRect(0, h * 0.70, w, h * 0.30);
+      } else if (sceneIdx === 3) {
+        // Luxury Master Bedroom Suite
+        const wall = ctx.createLinearGradient(0, 0, 0, h);
+        wall.addColorStop(0, "#1c2633"); wall.addColorStop(0.65, "#2b394a"); wall.addColorStop(1, "#4a4035");
+        ctx.fillStyle = wall; ctx.fillRect(0, 0, w, h);
+        // Warm cove ceiling glow
+        const cove = ctx.createLinearGradient(0, h * 0.05, 0, h * 0.35);
+        cove.addColorStop(0, "rgba(255,205,130,0.38)"); cove.addColorStop(1, "rgba(255,205,130,0)");
+        ctx.fillStyle = cove; ctx.fillRect(0, h * 0.05, w, h * 0.30);
+        // Headboard paneled wall
+        ctx.fillStyle = "#6c4829"; ctx.fillRect(w * 0.18, h * 0.26, w * 0.64, h * 0.34);
+        // Bed linens
+        ctx.fillStyle = "#f8fafc"; roundRect(ctx, w * 0.22, h * 0.50, w * 0.56, h * 0.32, 12); ctx.fill();
+        ctx.fillStyle = "#0f2942"; roundRect(ctx, w * 0.22, h * 0.66, w * 0.56, h * 0.16, 8); ctx.fill();
+        // Pillows
+        ctx.fillStyle = "#e2e8f0";
+        roundRect(ctx, w * 0.26, h * 0.44, w * 0.20, h * 0.10, 8); ctx.fill();
+        roundRect(ctx, w * 0.54, h * 0.44, w * 0.20, h * 0.10, 8); ctx.fill();
+        // Warm bedside lamps
+        [0.14, 0.86].forEach(fx => {
+          const g = ctx.createRadialGradient(w * fx, h * 0.46, 4, w * fx, h * 0.46, w * 0.14);
+          g.addColorStop(0, "rgba(255,205,120,0.58)"); g.addColorStop(1, "rgba(255,205,120,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(w * fx, h * 0.46, w * 0.14, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        // Scene 0 & 4: Twilight Contemporary Kerala Villa with Reflecting Pool
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.68);
+        sky.addColorStop(0, sceneIdx === 4 ? "#0c1d36" : "#0b192e");
+        sky.addColorStop(0.55, sceneIdx === 4 ? "#234066" : "#223b59");
+        sky.addColorStop(0.84, "#8a6a4c");
+        sky.addColorStop(1, "#cfa068");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+        // Palm silhouettes
+        const drawPalm = (px, py, sc) => {
+          ctx.save(); ctx.strokeStyle = "#08111c"; ctx.fillStyle = "#08111c";
+          ctx.lineWidth = 6 * sc; ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px - 10 * sc, py - 90 * sc, px + 8 * sc, py - 170 * sc); ctx.stroke();
+          [-1.3, -0.7, -0.1, 0.5, 1.1, 1.6].forEach(a => {
+            ctx.beginPath(); ctx.moveTo(px + 8 * sc, py - 170 * sc);
+            ctx.quadraticCurveTo(px + 8 * sc + Math.cos(a) * 50 * sc, py - 190 * sc + Math.sin(a) * 20 * sc, px + 8 * sc + Math.cos(a) * 85 * sc, py - 150 * sc + Math.abs(Math.sin(a)) * 45 * sc);
+            ctx.lineWidth = 3 * sc; ctx.stroke();
+          });
+          ctx.restore();
+        };
+        drawPalm(w * 0.09, h * 0.68, w / 920);
+        drawPalm(w * 0.90, h * 0.68, w / 980);
+
+        // Villa architecture (cantilevered modern massing)
+        const vx = w * 0.16, vy = h * 0.24, vw = w * 0.68, vh = h * 0.44;
+        ctx.fillStyle = "#f1f3f6"; ctx.fillRect(vx + vw * 0.06, vy, vw * 0.58, vh * 0.48); // Upper white box
+        ctx.fillStyle = "#1b2836"; ctx.fillRect(vx, vy + vh * 0.46, vw, vh * 0.54); // Ground dark slate
+        ctx.fillStyle = "#d9c3a3"; ctx.fillRect(vx + vw * 0.64, vy + vh * 0.08, vw * 0.30, vh * 0.40); // Right timber box
+        // Glowing warm glass interiors
+        const drawGlass = (x, y, gw, gh) => {
+          const gl = ctx.createLinearGradient(x, y, x, y + gh);
+          gl.addColorStop(0, "#ffe4b5"); gl.addColorStop(0.55, "#e8a85c"); gl.addColorStop(1, "#7d5126");
+          ctx.fillStyle = gl; ctx.fillRect(x, y, gw, gh);
+          ctx.strokeStyle = "#15202b"; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, gw, gh);
+        };
+        drawGlass(vx + vw * 0.10, vy + vh * 0.08, vw * 0.48, vh * 0.34);
+        drawGlass(vx + vw * 0.08, vy + vh * 0.54, vw * 0.36, vh * 0.40);
+        drawGlass(vx + vw * 0.50, vy + vh * 0.54, vw * 0.38, vh * 0.40);
+        // Dark fascia roof trim
+        ctx.fillStyle = "#0e1722"; ctx.fillRect(vx + vw * 0.02, vy - 8, vw * 0.66, 12);
+
+        // Pool / lawn reflection deck
+        const pool = ctx.createLinearGradient(0, h * 0.68, 0, h);
+        pool.addColorStop(0, "#102840"); pool.addColorStop(1, "#071320");
+        ctx.fillStyle = pool; ctx.fillRect(0, h * 0.68, w, h * 0.32);
+        // Warm reflected light streaks
+        ctx.fillStyle = "rgba(255,198,120,0.22)";
+        ctx.fillRect(vx + vw * 0.10, h * 0.70, vw * 0.32, h * 0.14);
+        ctx.fillRect(vx + vw * 0.52, h * 0.70, vw * 0.30, h * 0.16);
+      }
+
+      ctx.restore();
+
+      if (showLabel) {
+        const names = ["FRONT ELEVATION", "MODULAR KITCHEN", "LIVING & FOYER", "MASTER SUITE", "PLOT & DRIVEWAY"];
+        const lbl = `${names[sceneIdx % 5]} • SAMPLE`;
+        const s = w / 960;
+        ctx.save();
+        ctx.font = `700 ${Math.max(10, 10.5 * s)}px system-ui, sans-serif`;
+        const tw = ctx.measureText(lbl).width + 22 * s;
+        ctx.fillStyle = "rgba(15,41,66,0.72)";
+        roundRect(ctx, w - tw - 16 * s, h * 0.04, tw, 24 * s, 5 * s); ctx.fill();
+        ctx.fillStyle = "#f8fafc"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(lbl, w - 27 * s, h * 0.04 + 12 * s);
+        ctx.restore();
+      }
+    }
+
+    // ==================== SMART MALAYALAM + ENGLISH KEYWORD -> POP-UP ENGINE ====================
+    function normalizeMlNumbers(s) {
+      return String(s || "")
+        .replace(/മൂവായിരത്തി\s*അഞ്ഞൂറ്/g, "3500")
+        .replace(/രണ്ടായിരത്തി\s*അഞ്ഞൂറ്/g, "2500")
+        .replace(/രണ്ടായിരം/g, "2000")
+        .replace(/മൂവായിരം/g, "3000")
+        .replace(/നാലായിരം/g, "4000")
+        .replace(/ഒന്നര\s*കോടി/g, "1.5 കോടി")
+        .replace(/രണ്ടര\s*കോടി/g, "2.5 കോടി")
+        .replace(/നാല്\s*(?=ബെഡ്|bhk|ബി)/gi, "4 ")
+        .replace(/മൂന്ന്\s*(?=ബെഡ്|bhk|ബി)/gi, "3 ")
+        .replace(/അഞ്ച്\s*(?=ബെഡ്|bhk|ബി)/gi, "5 ")
+        .replace(/രണ്ട്\s*(?=ബെഡ്|bhk|ബി)/gi, "2 ");
+    }
+
+    const POPUP_PATTERNS = [
+      { type: "kitchen",  badge: "KITCHEN HIGHLIGHT", re: /modular\s+kitchen|kitchen|island|cabinets?|അടുക്കള|കിച്ചൻ|കിച്ചൺ|പാചകമുറി|മോഡുലാർ/i },
+      { type: "sqft",     badge: "BUILT-UP AREA",     re: /([\d,]{3,6})\s*(?:square\s*feet|sq\.?\s*ft\.?|sqft|സ്ക്വയർ\s*ഫീറ്റ്|സ്ക്വയർഫീറ്റ്|ചതുരശ്ര\s*അടി|ചതുരശ്ര|സ്ക്വ\.?ഫീ)/i },
+      { type: "plot",     badge: "LAND AREA",         re: /(\d+(?:\.\d+)?)\s*(?:cent|cents|acre|സെന്റ്|സെൻ്റ്|സെന്റിൽ|ഏക്കർ|പ്ലോട്ട്)/i },
+      { type: "bedroom",  badge: "BEDROOM SUITE",     re: /(\d)\s*(?:bhk|ബി\s*എച്ച്\s*കെ|ബെഡ്\s*റൂം)|master\s+bedroom|bedrooms?|ബെഡ്\s*റൂം|ബെഡ്‌റൂം|കിടപ്പുമുറി/i },
+      { type: "living",   badge: "LIVING SPACE",      re: /living\s*room|living\s*area|foyer|drawing|dining|sitout|hall|ലിവിംഗ്|ഹാൾ|ഹാളിൽ|ഡൈനിംഗ്|സിറ്റൗട്ട്|ഫോയർ/i },
+      { type: "price",    badge: "ASKING PRICE",      re: /(\d+(?:\.\d+)?)\s*(?:cr|crore|lakhs?|lakh|കോടി|ലക്ഷം|ലക്ഷത്തിന്)|വില|റേറ്റ്/i },
+      { type: "location", badge: "CONNECTIVITY",      re: /metro|airport|infopark|school|hospital|highway|road|bus|junction|location|ലൊക്കേഷൻ|മെട്രോ|സ്കൂൾ|ആശുപത്രി|ഹോസ്പിറ്റൽ|റോഡ്|ജംഗ്ഷൻ|ഇൻഫോപാർക്ക്|ടൗൺ/i }
+    ];
+
+    function buildPopupFromSpec(type, rawVal, startSec, endSec) {
+      const pr = state.property;
+      const sqftNum = Number(String(rawVal || pr.sqft || 3500).replace(/,/g, "")) || 3500;
+      const centsNum = Number(String(rawVal || pr.cents || 8.4).replace(/,/g, "")) || 8.4;
+      const ml = state.speechLang === "ml-IN" || state.captionLang === "ml";
+      const id = "pop_" + Date.now() + Math.random().toString(36).slice(2, 6);
+
+      if (type === "kitchen") {
+        return {
+          id, type: "kitchen", start: startSec, end: endSec,
+          badge: ml ? "മോഡുലാർ കിച്ചൻ" : "KITCHEN HIGHLIGHT",
+          title: ml ? "ആധുനിക മോഡുലാർ കിച്ചൻ" : "Modern Modular Kitchen",
+          value: ml ? "ഗ്രാനൈറ്റ് / ക്വാർട്സ് ഫിനിഷ്" : "Granite / Quartz Finish",
+          subtitle: ml ? "സോഫ്റ്റ്-ക്ലോസ് കാബിനറ്റുകൾ • വർക്ക് ഏരിയ" : "Soft-close cabinets • Island layout • Utility area",
+          numTarget: 0
+        };
+      }
+      if (type === "sqft") {
+        return {
+          id, type: "sqft", start: startSec, end: endSec,
+          badge: ml ? "വീടിന്റെ വിസ്തീർണ്ണം" : "BUILT-UP AREA",
+          title: ml ? "ആകെ സ്ക്വയർ ഫീറ്റ്" : "Total House Area",
+          value: `${sqftNum.toLocaleString()} Sq.Ft.`,
+          subtitle: ml ? `${pr.bhk || "വിശാലമായ ലേഔട്ട്"} • വെരിഫൈ ചെയ്ത അളവ്` : `${pr.bhk || "Spacious Layout"} • Verified measurement`,
+          numTarget: sqftNum
+        };
+      }
+      if (type === "plot") {
+        const approx = Math.round(centsNum * 435.6).toLocaleString();
+        return {
+          id, type: "plot", start: startSec, end: endSec,
+          badge: ml ? "സ്ഥലവിസ്തീർണ്ണം" : "LAND / PLOT AREA",
+          title: ml ? `${centsNum} സെന്റ് സ്ഥലം` : `${centsNum} Cents Plot`,
+          value: `≈ ${approx} Sq.Ft.`,
+          subtitle: ml ? `${pr.facing || "ക്ലിയർ ടൈറ്റിൽ"}` : `${pr.facing || "Clear title deed"}`,
+          numTarget: 0
+        };
+      }
+      if (type === "bedroom") {
+        const lbl = /^\d$/.test(String(rawVal || "")) ? `${rawVal} BHK` : (pr.bhk || "4 BHK");
+        return {
+          id, type: "bedroom", start: startSec, end: endSec,
+          badge: ml ? "ബെഡ്‌റൂം സ്യൂട്ടുകൾ" : "BEDROOM SUITES",
+          title: ml ? `${lbl} ലക്ഷ്വറി ലേഔട്ട്` : `${lbl} Luxury Layout`,
+          value: ml ? "അറ്റാച്ച്ഡ് ബാത്ത്‌റൂമുകൾ" : "Attached En-Suite Baths",
+          subtitle: ml ? "വാർഡ്രോബുകൾ • നല്ല വായുസഞ്ചാരം • ബാൽക്കണി" : "Cross ventilation • Built-in wardrobes • Balcony",
+          numTarget: 0
+        };
+      }
+      if (type === "living") {
+        return {
+          id, type: "living", start: startSec, end: endSec,
+          badge: ml ? "ലിവിംഗ് & ഹാൾ" : "LIVING & FOYER",
+          title: ml ? "വിശാലമായ കുടുംബ ഹാൾ" : "Spacious Family Hall",
+          value: ml ? "പ്രകാശപൂരിതമായ ഡിസൈൻ" : "Natural Daylight Design",
+          subtitle: ml ? "ഡബിൾ-ഹൈറ്റ് ഫീൽ • ഡൈനിംഗ് സൗകര്യം" : "Double-height feel • Dining connectivity",
+          numTarget: 0
+        };
+      }
+      if (type === "price") {
+        return {
+          id, type: "price", start: startSec, end: endSec,
+          badge: ml ? "ചോദിക്കുന്ന വില" : "DIRECT DEAL PRICE",
+          title: ml ? `വില ${priceShort()}` : `Asking ${priceShort()}`,
+          value: `ID: ${pr.id}`,
+          subtitle: ml ? `വാട്സാപ്പ്: ${fmtPhone(state.brand.phone1)}` : `WhatsApp ${fmtPhone(state.brand.phone1)} for visit`,
+          numTarget: 0
+        };
+      }
+      return {
+        id, type: "location", start: startSec, end: endSec,
+        badge: ml ? "പ്രൈം ലൊക്കേഷൻ" : "PRIME LOCATION",
+        title: pr.locality,
+        value: ml ? `${pr.district}, കേരളം` : `${pr.district}, Kerala`,
+        subtitle: (pr.nearby || "").split("•")[0]?.trim() || (ml ? "ഗൂഗിൾ മാപ്പ് ലിങ്ക് ഡിസ്ക്രിപ്ഷനിൽ" : "Google Maps pin in description"),
+        numTarget: 0
+      };
+    }
+
+    function applyTranscriptToStudio(rawText, keepLangHint = true) {
+      const txtRaw = String(rawText || "").trim();
+      if (!txtRaw) { showToast("ആദ്യം സംസാരിച്ചത് ടൈപ്പ് അല്ലെങ്കിൽ റെക്കോർഡ് ചെയ്യൂ."); return 0; }
+      const txt = normalizeMlNumbers(txtRaw);
+
+      // Auto-detect Malayalam vs English
+      const hasMl = /[\u0D00-\u0D7F]/.test(txt);
+      state.speechLang = hasMl ? "ml-IN" : "en-IN";
+      syncSeg("[data-speech-lang]", "speechLang", state.speechLang);
+
+      // Extract property facts from speech (preserve commas & decimals!)
+      const mSq = txt.match(/([\d,]{3,6})\s*(?:square\s*feet|sq\.?\s*ft\.?|sqft|സ്ക്വയർ\s*ഫീറ്റ്|സ്ക്വയർഫീറ്റ്|ചതുരശ്ര\s*അടി|ചതുരശ്ര|സ്ക്വ\.?ഫീ)/i);
+      if (mSq) state.property.sqft = mSq[1].replace(/,/g, "");
+      const mCent = txt.match(/(\d+(?:\.\d+)?)\s*(?:cent|cents|സെന്റ്|സെൻ്റ്|സെന്റിൽ)/i);
+      if (mCent) state.property.cents = mCent[1];
+      const mBhk = txt.match(/(\d)\s*(?:bhk|ബി\s*എച്ച്\s*കെ|ബെഡ്\s*റൂം)/i);
+      if (mBhk) state.property.bhk = `${mBhk[1]} BHK`;
+      const mCr = txt.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore|കോടി)/i);
+      const mLk = txt.match(/(\d+(?:\.\d+)?)\s*(?:lakhs?|lakh|ലക്ഷം|ലക്ഷത്തിന്)/i);
+      if (mCr) { state.property.price = mCr[1]; state.property.priceUnit = "Crore"; }
+      else if (mLk) { state.property.price = mLk[1]; state.property.priceUnit = "Lakhs"; }
+
+      // Split sentences safely (NEVER split inside decimals like 8.4 or 1.45 or 3,500)
+      const safe = txt
+        .replace(/(\d)\.(\d)/g, "$1\uE000$2")
+        .replace(/\b(sq|ft|st|rd|dr|mr|mrs)\./gi, "$1\uE000");
+      let parts = safe.split(/[.!?\n।]+/).map(s => s.replace(/\uE000/g, ".").trim()).filter(s => s.length > 3);
+      if (parts.length === 1 && txt.split(/\s+/).length > 14) {
+        const ws = txt.split(/\s+/);
+        parts = [];
+        for (let i = 0; i < ws.length; i += 9) parts.push(ws.slice(i, i + 9).join(" "));
+      }
+      if (!parts.length) return 0;
+
+      const dur = activeDuration();
+      const bodyStart = state.showIntroOutro ? 3.8 : 0;
+      const bodyEnd = Math.max(bodyStart + 6, dur - (state.showIntroOutro ? 4.5 : 0));
+      const span = bodyEnd - bodyStart;
+      const step = span / parts.length;
+
+      state.captions = parts.slice(0, 80).map((line, i) => {
+        const st = Number((bodyStart + i * step).toFixed(1));
+        const en = Number((i === parts.length - 1 ? bodyEnd : bodyStart + (i + 1) * step).toFixed(1));
+        let mlLine = hasMl ? line : `${state.property.locality} • ${priceShort()}`;
+        if (!hasMl) {
+          if (/kitchen|modular/i.test(line)) mlLine = "ഗ്രാനൈറ്റ് ഐലൻഡോട് കൂടിയ മോഡുലാർ കിച്ചൻ";
+          else if (/square\s*feet|sq\.?\s*ft|sqft|cent/i.test(line)) mlLine = `${state.property.cents} സെന്റിൽ ${Number(state.property.sqft || 0).toLocaleString()} സ്ക്വയർ ഫീറ്റ് വീട്`;
+          else if (/living|hall|dining|foyer/i.test(line)) mlLine = "വിശാലമായ ലിവിംഗ് ഹാളും ഡൈനിംഗ് ഏരിയയും";
+          else if (/price|cr|crore|lakh/i.test(line)) mlLine = `വില ${priceShort()} • വിളിക്കൂ ${fmtPhone(state.brand.phone1)}`;
+          else if (/bhk|bedroom|villa|welcome/i.test(line)) mlLine = `${state.property.locality}-ൽ വെരിഫൈ ചെയ്ത ${state.property.bhk} വില്ല`;
+        }
+        return {
+          id: "c_" + i,
+          start: st,
+          end: en,
+          en: hasMl ? `${state.property.locality} • ${priceShort()}` : line,
+          ml: mlLine
+        };
+      });
+
+      // Generate smart keyword pop-ups staggered sequentially so ZERO triggers overlap or shadow each other
+      const detected = [];
+      let lastEnd = bodyStart;
+      parts.forEach((line, i) => {
+        const sentenceStart = bodyStart + i * step + 0.3;
+        let cursor = Math.max(sentenceStart, lastEnd + 0.6);
+        for (const pat of POPUP_PATTERNS) {
+          const m = line.match(pat.re);
+          if (m && cursor < bodyEnd - 2.5) {
+            const st = Number(cursor.toFixed(1));
+            const en = Number(Math.min(bodyEnd, st + 4.4).toFixed(1));
+            detected.push(buildPopupFromSpec(pat.type, m[1] || "", st, en));
+            cursor = en + 0.6;
+            lastEnd = en;
+          }
+        }
+      });
+      state.popups = detected.slice(0, 24);
+
+      // Update top text overlay banner & preserve bilingual EN + മലയാളം mode
+      const bannerTxt = hasMl
+        ? parts[0].slice(0, 58)
+        : `${state.property.bhk} • ${Number(state.property.sqft || 0).toLocaleString()} Sq.Ft. • ${priceShort()}`;
+      state.overlayBanner = bannerTxt;
+      $("overlayBannerInput").value = bannerTxt;
+      state.captionLang = "both";
+      syncSeg("[data-cap-lang]", "capLang", state.captionLang);
+
+      syncPropertyForm();
+      renderCueList();
+      renderPopupChips();
+      generateScriptsAndSeo();
+      updateWhatsAppHub();
+      renderThumbnail();
+      drawFrame(state.playTime);
+
+      if (detected.length) {
+        // Jump preview to settled pop-up frame (past count-up animation) so final value is crystal clear
+        const first = detected[0];
+        seekTo(first.start + (first.end - first.start) * 0.58);
+        showToast(`Created ${state.captions.length} caption(s) & ${detected.length} smart pop-up animation(s)!`);
+      } else {
+        showToast(`Created ${state.captions.length} caption(s) & updated Text Overlay!`);
+      }
+      return state.captions.length;
+    }
+
+    function seedDefaultContent() {
+      const dur = activeDuration();
+      const pr = state.property;
+      state.captions = [
+        { id: "c0", start: 4,  end: 14, en: `Welcome to ${pr.title} in ${pr.locality}`, ml: `${pr.locality}-ൽ വെരിഫൈ ചെയ്ത ${pr.bhk} വില്ല` },
+        { id: "c1", start: 14, end: 26, en: `Offering ${Number(pr.sqft).toLocaleString()} sq.ft. built-up area on ${pr.cents} cents`, ml: `${pr.cents} സെന്റിൽ ${Number(pr.sqft).toLocaleString()} സ്ക്വയർ ഫീറ്റ് വീട്` },
+        { id: "c2", start: 26, end: 40, en: `Modern modular kitchen with granite island and utility space`, ml: `ഗ്രാനൈറ്റ് ഐലൻഡോട് കൂടിയ മോഡുലാർ കിച്ചൻ` },
+        { id: "c3", start: 40, end: 56, en: `Spacious double-height living room with natural daylight`, ml: `വിശാലമായ ലിവിംഗ് ഹാളും ഡൈനിംഗ് ഏരിയയും` },
+        { id: "c4", start: 56, end: 72, en: `Asking ${priceShort()} • WhatsApp ${fmtPhone(state.brand.phone1)} for visit`, ml: `വില ${priceShort()} • വിളിക്കൂ ${fmtPhone(state.brand.phone1)}` }
+      ];
+      state.popups = [
+        buildPopupFromSpec("sqft", pr.sqft, 14.2, 21.0),
+        buildPopupFromSpec("kitchen", "", 26.2, 33.0),
+        buildPopupFromSpec("living", "", 40.2, 46.5),
+        buildPopupFromSpec("price", "", 56.2, Math.min(dur - 5, 62.5))
+      ];
+    }
+
+    // ==================== COMPOSITE VIDEO RENDERER ====================
+    function drawSmartPopup(ctx, w, h, pop, prog, isShort, s, st) {
+      // Slide-in & fade-out
+      const enter = easeOutExpo(Math.min(1, prog / 0.22));
+      const exit = prog > 0.85 ? Math.max(0, 1 - (prog - 0.85) / 0.15) : 1;
+      const alpha = enter * exit;
+      if (alpha <= 0.01) return;
+
+      const cardW = isShort ? w * 0.84 : Math.min(390 * s, w * 0.42);
+      const cardH = isShort ? 132 * s : 118 * s;
+      const x = isShort ? (w - cardW) / 2 : w - cardW - 22 * s + (1 - enter) * 40 * s;
+      const y = isShort ? h * 0.21 - (1 - enter) * 16 * s : h * 0.19;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.shadowColor = "rgba(15,23,42,0.28)";
+      ctx.shadowBlur = 24 * s;
+      ctx.shadowOffsetY = 8 * s;
+      ctx.fillStyle = st.bgCard;
+      roundRect(ctx, x, y, cardW, cardH, 10 * s);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = st.border;
+      ctx.lineWidth = 1.4 * s;
+      ctx.stroke();
+
+      // Left gold/emerald executive bar
+      ctx.fillStyle = st.accentBright;
+      roundRect(ctx, x, y + 10 * s, 4.5 * s, cardH - 20 * s, 2 * s);
+      ctx.fill();
+
+      // Vector icon frame
+      const icSz = 54 * s;
+      const icX = x + 18 * s, icY = y + (cardH - icSz) / 2;
+      ctx.fillStyle = st.isLight ? (state.styleKey === "emerald" ? "#ecfdf5" : "#eef3f8") : "rgba(255,255,255,0.08)";
+      roundRect(ctx, icX, icY, icSz, icSz, 9 * s);
+      ctx.fill();
+      drawIcon(ctx, pop.type, icX + icSz / 2, icY + icSz / 2, icSz * 0.72, st.primary);
+
+      // Text stack
+      const tx = icX + icSz + 14 * s;
+      const maxTw = cardW - (tx - x) - 14 * s;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+
+      ctx.fillStyle = st.accent;
+      ctx.font = `800 ${10 * s}px system-ui, sans-serif`;
+      ctx.fillText(pop.badge, tx, y + 25 * s, maxTw);
+
+      ctx.fillStyle = st.text;
+      ctx.font = `800 ${17.5 * s}px system-ui, sans-serif`;
+      ctx.fillText(pop.title, tx, y + 48 * s, maxTw);
+
+      // Animated count-up for Sq.Ft.!
+      let valStr = pop.value;
+      if (pop.type === "sqft" && pop.numTarget > 0) {
+        const countP = easeOutCubic(Math.min(1, prog / 0.48));
+        const cur = Math.round(pop.numTarget * countP);
+        valStr = `${cur.toLocaleString()} SQ.FT.`;
+      }
+      ctx.fillStyle = st.primary;
+      ctx.font = `800 ${18 * s}px system-ui, sans-serif`;
+      ctx.fillText(valStr, tx, y + 74 * s, maxTw);
+
+      ctx.fillStyle = st.muted;
+      ctx.font = `500 ${11 * s}px system-ui, sans-serif`;
+      ctx.fillText(pop.subtitle, tx, y + 96 * s, maxTw);
+
+      ctx.restore();
+    }
+
+    function drawFullBrollSlide(ctx, w, h, slideIdx, pr, isShort, s, st) {
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, st.bgSlide1); grad.addColorStop(1, st.bgSlide2);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+      // Executive top strip
+      ctx.fillStyle = st.primary; ctx.fillRect(0, 0, w, 9 * s);
+      ctx.fillStyle = st.accentBright; ctx.fillRect(0, 9 * s, w, 3.5 * s);
+
+      const pad = isShort ? 34 * s : 52 * s;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillStyle = st.accent;
+      ctx.font = `800 ${12 * s}px system-ui, sans-serif`;
+      const slideKind = slideIdx % 3;
+      const eyebrow = slideKind === 0 ? "PROPERTY OVERVIEW" : slideKind === 1 ? "KEY AMENITIES & HIGHLIGHTS" : "LOCATION & CONNECTIVITY";
+      ctx.fillText(`${eyebrow}  •  ${state.brand.website.toUpperCase()}`, pad, pad + 18 * s);
+
+      ctx.fillStyle = st.text;
+      ctx.font = `800 ${(isShort ? 30 : 32) * s}px system-ui, sans-serif`;
+      const heading = slideKind === 0 ? "Key Property Specifications" : slideKind === 1 ? "Included Amenities" : `${pr.locality}, ${pr.district}`;
+      ctx.fillText(heading, pad, pad + 56 * s, w - pad * 2);
+
+      // Gold rule
+      ctx.fillStyle = st.accentBright;
+      ctx.fillRect(pad, pad + 82 * s, 72 * s, 3 * s);
+
+      if (slideKind === 0) {
+        const rows = [
+          ["Built-Up / Land Area", `${pr.sqft ? Number(pr.sqft).toLocaleString() + " Sq.Ft." : "-"}  •  ${pr.cents || "-"} Cents`],
+          ["Configuration", `${pr.bhk || "-"}  •  ${pr.type.toUpperCase()}`],
+          ["Facing & Road", pr.facing || "Tar Road Access"],
+          ["Asking Price", `${priceShort()}  •  ID: ${pr.id}`]
+        ];
+        const startY = pad + 112 * s;
+        const rowH = isShort ? 66 * s : 58 * s;
+        rows.forEach(([k, v], i) => {
+          const ry = startY + i * (rowH + 10 * s);
+          ctx.fillStyle = st.isLight ? "#ffffff" : "rgba(255,255,255,0.06)";
+          roundRect(ctx, pad, ry, w - pad * 2, rowH, 8 * s); ctx.fill();
+          ctx.strokeStyle = st.border; ctx.lineWidth = 1.2 * s; ctx.stroke();
+          ctx.fillStyle = st.muted; ctx.font = `600 ${12 * s}px system-ui, sans-serif`;
+          ctx.fillText(k.toUpperCase(), pad + 18 * s, ry + rowH * 0.34);
+          ctx.fillStyle = st.text; ctx.font = `800 ${16.5 * s}px system-ui, sans-serif`;
+          ctx.fillText(v, pad + 18 * s, ry + rowH * 0.70, w - pad * 2 - 36 * s);
+        });
+      } else if (slideKind === 1) {
+        const items = (pr.amenities || "").split(",").map(a => a.trim()).filter(Boolean).slice(0, 6);
+        const cols = isShort ? 1 : 2;
+        const gap = 14 * s;
+        const cw = (w - pad * 2 - gap * (cols - 1)) / cols;
+        const ch = isShort ? 58 * s : 64 * s;
+        const sy = pad + 112 * s;
+        items.forEach((am, i) => {
+          const c = i % cols, r = Math.floor(i / cols);
+          const bx = pad + c * (cw + gap), by = sy + r * (ch + gap);
+          ctx.fillStyle = st.isLight ? "#ffffff" : "rgba(255,255,255,0.06)";
+          roundRect(ctx, bx, by, cw, ch, 8 * s); ctx.fill();
+          ctx.strokeStyle = st.border; ctx.lineWidth = 1.2 * s; ctx.stroke();
+          drawIcon(ctx, "check", bx + 26 * s, by + ch / 2, 22 * s, st.accentBright);
+          ctx.fillStyle = st.text; ctx.font = `700 ${16 * s}px system-ui, sans-serif`;
+          ctx.fillText(am, bx + 48 * s, by + ch / 2 + 1, cw - 62 * s);
+        });
+      } else {
+        const spots = (pr.nearby || "").split("•").map(a => a.trim()).filter(Boolean).slice(0, 4);
+        const sy = pad + 112 * s;
+        spots.forEach((sp, i) => {
+          const by = sy + i * 68 * s;
+          ctx.fillStyle = st.isLight ? "#ffffff" : "rgba(255,255,255,0.06)";
+          roundRect(ctx, pad, by, w - pad * 2, 56 * s, 8 * s); ctx.fill();
+          ctx.strokeStyle = st.border; ctx.lineWidth = 1.2 * s; ctx.stroke();
+          drawIcon(ctx, "location", pad + 26 * s, by + 28 * s, 22 * s, st.accentBright);
+          ctx.fillStyle = st.text; ctx.font = `700 ${16 * s}px system-ui, sans-serif`;
+          ctx.fillText(sp, pad + 50 * s, by + 29 * s, w - pad * 2 - 66 * s);
+        });
+      }
+
+      // Slide footer bar
+      const fh = 50 * s, fy = h - fh;
+      ctx.fillStyle = st.primary; ctx.fillRect(0, fy, w, fh);
+      ctx.fillStyle = st.btnText; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `700 ${14.5 * s}px system-ui, sans-serif`;
+      ctx.fillText(`WhatsApp "${pr.id}"  •  ${fmtPhone(state.brand.phone1)}  |  ${fmtPhone(state.brand.phone2)}`, w / 2, fy + fh / 2);
+      ctx.restore();
+    }
+
+    function renderComposite(ctx, w, h, t, format) {
+      const isShort = format === "9:16";
+      const s = isShort ? w / 540 : w / 960;
+      const dur = format === "9:16" ? Math.min(state.videoDuration, SHORT_MAX_SEC) : state.videoDuration;
+      const st = STYLES[state.styleKey] || STYLES.execwhite;
+      const pr = state.property;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Base video / architectural sample scene
+      ctx.save();
+      ctx.filter = gradeFilter();
+      if (!state.usingDemo && srcVideo.readyState >= 2) {
+        const va = srcVideo.videoWidth / Math.max(1, srcVideo.videoHeight);
+        const ca = w / h;
+        let dw = w, dh = h, dx = 0, dy = 0;
+        if (va > ca) { dw = h * va; dx = (w - dw) / 2; }
+        else { dh = w / va; dy = (h - dh) / 2; }
+        ctx.drawImage(srcVideo, dx, dy, dw, dh);
+      } else {
+        const sceneIdx = Math.min(4, Math.floor((t / Math.max(1, dur)) * 5));
+        const lt = ((t / Math.max(1, dur)) * 5) - sceneIdx;
+        drawArchitecturalScene(ctx, w, h, sceneIdx, lt, true);
+      }
+      ctx.restore();
+
+      const isIntro = state.showIntroOutro && t < 3.6;
+      const isOutro = state.showIntroOutro && t >= dur - 4.0;
+
+      // 2. Auto Full-Screen Business B-Roll Slides (clean, zero overlap!)
+      let isBroll = false;
+      if (state.autoBroll && !isIntro && !isOutro) {
+        const interval = dur >= 180 ? 28 : dur >= 90 ? 18 : 12;
+        const slot = Math.floor((t - 3.6) / interval);
+        const within = (t - 3.6) - slot * interval;
+        const cutLen = 4.0;
+        // Skip B-roll if a smart keyword pop-up is currently showing
+        const hasPop = state.popups.some(p => t >= p.start && t < p.end);
+        if (!hasPop && slot >= 0 && within >= 5.0 && within <= 5.0 + cutLen) {
+          isBroll = true;
+          drawFullBrollSlide(ctx, w, h, slot, pr, isShort, s, st);
+        }
+      }
+
+      // 3. Soft readability vignette over live footage
+      if (!isBroll && !isOutro) {
+        const vig = ctx.createLinearGradient(0, h * 0.56, 0, h);
+        vig.addColorStop(0, "rgba(0,0,0,0)");
+        vig.addColorStop(1, "rgba(11,20,32,0.56)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, h * 0.56, w, h * 0.44);
+      }
+
+      // 4. Intro Slide (immediately visible at t=0!)
+      if (isIntro) {
+        const inP = easeOutExpo(Math.min(1, t / 0.35));
+        const outP = t > 3.1 ? Math.max(0, 1 - (t - 3.1) / 0.5) : 1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, (0.93 + 0.07 * inP) * outP);
+        const cw = isShort ? w * 0.88 : w * 0.68;
+        const ch = isShort ? 190 * s : 168 * s;
+        const cx = (w - cw) / 2, cy = (h - ch) / 2;
+        ctx.shadowColor = "rgba(15,23,42,0.34)"; ctx.shadowBlur = 28 * s; ctx.shadowOffsetY = 10 * s;
+        ctx.fillStyle = st.bgCard; roundRect(ctx, cx, cy, cw, ch, 10 * s); ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = st.border; ctx.lineWidth = 1.4 * s; ctx.stroke();
+        ctx.fillStyle = st.primary; roundRect(ctx, cx, cy, cw, 6 * s, 2 * s); ctx.fill();
+
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = st.accent;
+        ctx.font = `800 ${11.5 * s}px system-ui, sans-serif`;
+        ctx.fillText(`VERIFIED PROPERTY  •  ID ${pr.id}`, w / 2, cy + 30 * s);
+
+        ctx.fillStyle = st.text;
+        ctx.font = `800 ${(isShort ? 25 : 27) * s}px system-ui, sans-serif`;
+        wrapLines(ctx, pr.title, cw - 42 * s, 2).forEach((ln, i) => ctx.fillText(ln, w / 2, cy + (68 + i * 30) * s));
+
+        ctx.fillStyle = st.accentBright;
+        ctx.fillRect(w / 2 - 40 * s, cy + ch - 58 * s, 80 * s, 2.5 * s);
+
+        ctx.fillStyle = st.primary;
+        ctx.font = `800 ${17.5 * s}px system-ui, sans-serif`;
+        ctx.fillText(`${areaLine()}  •  ${priceShort()}`, w / 2, cy + ch - 38 * s);
+
+        ctx.fillStyle = st.muted;
+        ctx.font = `600 ${11.5 * s}px system-ui, sans-serif`;
+        ctx.fillText(`${pr.locality.toUpperCase()}, ${pr.district.toUpperCase()}`, w / 2, cy + ch - 16 * s);
+        ctx.restore();
+      }
+
+      // 5. Outro WhatsApp Sales Slide
+      if (isOutro) {
+        ctx.save();
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, st.outroGrad1); bg.addColorStop(1, st.outroGrad2);
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = st.primary; ctx.fillRect(0, 0, w, 10 * s);
+        ctx.fillStyle = st.accentBright; ctx.fillRect(0, 10 * s, w, 4 * s);
+        ctx.strokeStyle = st.border; ctx.lineWidth = 1.6 * s;
+        roundRect(ctx, 28 * s, 32 * s, w - 56 * s, h - 60 * s, 10 * s); ctx.stroke();
+
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = st.accent; ctx.font = `800 ${13 * s}px system-ui, sans-serif`;
+        ctx.fillText(state.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "BOOK A PRIVATE SITE VISIT  •  DIRECT DEAL", w / 2, h * 0.25);
+
+        ctx.fillStyle = st.text; ctx.font = `800 ${(isShort ? 42 : 48) * s}px system-ui, sans-serif`;
+        ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.40);
+
+        ctx.fillStyle = st.outroSub; ctx.font = `600 ${(isShort ? 19 : 22) * s}px system-ui, sans-serif`;
+        ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.51);
+
+        ctx.fillStyle = st.primary;
+        roundRect(ctx, w * 0.14, h * 0.61, w * 0.72, 50 * s, 8 * s); ctx.fill();
+        ctx.fillStyle = st.btnText; ctx.font = `800 ${(isShort ? 13.5 : 15.5) * s}px system-ui, sans-serif`;
+        ctx.fillText(`WhatsApp "${pr.id}"  •  ${state.brand.website}`, w / 2, h * 0.61 + 25 * s);
+
+        ctx.fillStyle = st.outroSub; ctx.font = `600 ${12 * s}px system-ui, sans-serif`;
+        ctx.fillText("Google Maps Pin, Floor Plan & Price Details in Description", w / 2, h * 0.78);
+        ctx.restore();
+      }
+
+      // 6. Top Brand Bug & Location Pill (hidden on Intro, Outro & full B-Roll)
+      if (!isOutro && !isBroll) {
+        const pad = 18 * s;
+        ctx.save();
+        ctx.font = `700 ${12 * s}px system-ui, sans-serif`;
+        const siteW = ctx.measureText(state.brand.website).width;
+        const bw = siteW + 64 * s, bh = 38 * s;
+        ctx.fillStyle = st.bgCard;
+        roundRect(ctx, pad, pad, bw, bh, 7 * s); ctx.fill();
+        ctx.strokeStyle = st.border; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.fillStyle = st.primary;
+        roundRect(ctx, pad + 5 * s, pad + 5 * s, 28 * s, 28 * s, 5 * s); ctx.fill();
+        ctx.fillStyle = st.btnText; ctx.font = `800 ${11 * s}px system-ui, sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("KS", pad + 19 * s, pad + 19.5 * s);
+        ctx.textAlign = "left"; ctx.fillStyle = st.text;
+        ctx.font = `700 ${12 * s}px system-ui, sans-serif`;
+        ctx.fillText(state.brand.website, pad + 42 * s, pad + (state.showId ? 13.5 * s : 19.5 * s));
+        if (state.showId) {
+          ctx.fillStyle = st.accent; ctx.font = `700 ${10 * s}px system-ui, sans-serif`;
+          ctx.fillText(`ID: ${pr.id}`, pad + 42 * s, pad + 27 * s);
+        }
+        ctx.restore();
+
+        if (!isIntro) {
+          ctx.save();
+          const loc = pr.locality.toUpperCase();
+          ctx.font = `700 ${10.5 * s}px system-ui, sans-serif`;
+          const lw = ctx.measureText(loc).width + 52 * s, lh = 30 * s;
+          const lx = isShort ? pad : w - lw - pad;
+          const ly = isShort ? pad + bh + 8 * s : pad;
+          ctx.fillStyle = st.bgCard; roundRect(ctx, lx, ly, lw, lh, 6 * s); ctx.fill();
+          ctx.strokeStyle = st.border; ctx.lineWidth = 1; ctx.stroke();
+          drawIcon(ctx, "location", lx + 17 * s, ly + lh / 2, 13 * s, st.accent);
+          ctx.fillStyle = st.text; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(loc, lx + 30 * s, ly + lh / 2 + 0.5);
+          ctx.restore();
+        }
+      }
+
+      // 7. Top Text Overlay Banner
+      if (state.showBanner && state.overlayBanner.trim() && !isIntro && !isOutro && !isBroll) {
+        ctx.save();
+        const txt = state.overlayBanner.trim();
+        ctx.font = `700 ${(isShort ? 14 : 14.5) * s}px system-ui, sans-serif`;
+        const maxW = w * 0.86;
+        const tw = Math.min(maxW, ctx.measureText(txt).width + 40 * s);
+        const th = 32 * s;
+        const bx = (w - tw) / 2, by = isShort ? h * 0.145 : 64 * s;
+        ctx.fillStyle = st.bgCard; roundRect(ctx, bx, by, tw, th, 6 * s); ctx.fill();
+        ctx.strokeStyle = st.border; ctx.lineWidth = 1.2 * s; ctx.stroke();
+        ctx.fillStyle = st.accentBright; ctx.fillRect(bx, by + 6 * s, 4 * s, th - 12 * s);
+        ctx.fillStyle = st.text; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, w / 2 + 2 * s, by + th / 2 + 0.5, maxW - 24 * s);
+        ctx.restore();
+      }
+
+      // 8. Smart Keyword Pop-Up Animation (Kitchen / 3,500 Sq.Ft. / Plot / BHK / Price / Location)
+      if (!isIntro && !isOutro && !isBroll) {
+        const activePop = state.popups.find(p => t >= p.start && t < p.end);
+        if (activePop) {
+          const prog = (t - activePop.start) / Math.max(0.5, activePop.end - activePop.start);
+          drawSmartPopup(ctx, w, h, activePop, prog, isShort, s, st);
+        }
+      }
+
+      // 9. Persistent Lower-Third Bar
+      if (state.showLowerThird && !isIntro && !isOutro && !isBroll) {
+        const pad = 18 * s;
+        const barH = (isShort ? 92 : 68) * s;
+        const barY = h - barH - (isShort ? 20 : 16) * s;
+        ctx.save();
+        ctx.shadowColor = "rgba(15,23,42,0.22)"; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 5 * s;
+        ctx.fillStyle = st.bgCard; roundRect(ctx, pad, barY, w - pad * 2, barH, 8 * s); ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = st.border; ctx.lineWidth = 1.2 * s; ctx.stroke();
+        ctx.fillStyle = st.accentBright; ctx.fillRect(pad, barY + 10 * s, 4.5 * s, barH - 20 * s);
+
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillStyle = st.text; ctx.font = `800 ${(isShort ? 15.5 : 16) * s}px system-ui, sans-serif`;
+        const priceW = 114 * s;
+        ctx.fillText(isShort ? areaLine() : `${pr.title}  •  ${areaLine()}`, pad + 18 * s, barY + barH * 0.35, w - pad * 2 - priceW - 38 * s);
+        ctx.fillStyle = st.muted; ctx.font = `600 ${(isShort ? 11.5 : 12) * s}px system-ui, sans-serif`;
+        ctx.fillText(`WhatsApp / Call: ${fmtPhone(state.brand.phone1)}${state.showId ? "  •  ID: " + pr.id : ""}`, pad + 18 * s, barY + barH * 0.70, w - pad * 2 - priceW - 38 * s);
+
+        const px = w - pad - priceW - 12 * s, py = barY + (barH - 38 * s) / 2;
+        ctx.fillStyle = st.primary; roundRect(ctx, px, py, priceW, 38 * s, 6 * s); ctx.fill();
+        ctx.fillStyle = st.btnText; ctx.textAlign = "center";
+        ctx.font = `800 ${16.5 * s}px system-ui, sans-serif`;
+        ctx.fillText(priceShort(), px + priceW / 2, py + 19.5 * s);
+        ctx.restore();
+      }
+
+      // 10. Captions
+      if (state.captionLang !== "off" && !isIntro && !isOutro && !isBroll) {
+        const cue = state.captions.find(c => t >= c.start && t < c.end);
+        if (cue) {
+          const items = [];
+          if (state.captionLang === "en" && cue.en) items.push({ txt: cue.en, ml: false });
+          else if (state.captionLang === "ml" && cue.ml) items.push({ txt: cue.ml, ml: true });
+          else if (state.captionLang === "both") {
+            if (cue.en) items.push({ txt: cue.en, ml: false });
+            if (cue.ml) items.push({ txt: cue.ml, ml: true });
+          }
+          if (items.length) {
+            ctx.save();
+            const fSize = (isShort ? 17.5 : 17.5) * s * state.capSize;
+            const lh = fSize * 1.45;
+            const maxW = w * 0.86;
+            const lines = [];
+            items.forEach(it => {
+              ctx.font = `700 ${fSize}px system-ui, sans-serif`;
+              wrapLines(ctx, it.txt, maxW - 38 * s, 2).forEach(l => lines.push({ l, ml: it.ml }));
+            });
+            let widest = 0;
+            lines.forEach(r => { widest = Math.max(widest, ctx.measureText(r.l).width); });
+            const bw = Math.min(maxW, widest + 42 * s);
+            const bh = lines.length * lh + 18 * s;
+            const bx = (w - bw) / 2;
+            const by = h - (isShort ? 124 : 96) * s - bh;
+            ctx.shadowColor = "rgba(15,23,42,0.22)"; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 4 * s;
+            ctx.fillStyle = st.bgCard; roundRect(ctx, bx, by, bw, bh, 8 * s); ctx.fill();
+            ctx.shadowColor = "transparent";
+            ctx.strokeStyle = st.border; ctx.lineWidth = 1.2 * s; ctx.stroke();
+            ctx.fillStyle = st.accentBright; ctx.fillRect(bx + 14 * s, by + bh - 3 * s, bw - 28 * s, 2.5 * s);
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            lines.forEach((r, i) => {
+              ctx.fillStyle = r.ml && state.captionLang === "both" ? st.mlTint : st.text;
+              ctx.font = `700 ${fSize}px system-ui, sans-serif`;
+              ctx.fillText(r.l, w / 2, by + 9 * s + i * lh + lh / 2);
+            });
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    function drawFrame(t) {
+      const targetW = state.format === "9:16" ? 540 : 960;
+      const targetH = state.format === "9:16" ? 960 : 540;
+      if (previewCanvas.width !== targetW || previewCanvas.height !== targetH) {
+        previewCanvas.width = targetW;
+        previewCanvas.height = targetH;
+      }
+      $("stageWrap").classList.toggle("portrait", state.format === "9:16");
+      renderComposite(pCtx, targetW, targetH, t, state.format);
+      $("seekSlider").max = String(activeDuration());
+      $("seekSlider").value = String(Math.min(activeDuration(), t));
+      $("timeReadout").textContent = `${fmtTime(t)} / ${fmtTime(activeDuration())}`;
+    }
+
+    // ==================== PLAYBACK & FREE WEB AUDIO MUSIC ====================
+    let audioCtx = null, musicTimer = null;
+    function startMusic() {
+      stopMusic();
+      if (state.music === "off") return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const chords = state.music === "luxury"
+          ? [[220, 261.63, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 329.63]]
+          : state.music === "minimal"
+          ? [[261.63, 329.63], [220, 261.63], [196, 246.94]]
+          : [[261.63, 329.63, 392.0], [220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66]];
+        let step = 0;
+        const playChord = () => {
+          if (!state.playing || state.music === "off" || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const notes = chords[step++ % chords.length];
+          notes.forEach(f => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = state.music === "minimal" ? "sine" : "triangle";
+            osc.frequency.value = f;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "lowpass"; filter.frequency.value = 900;
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.025, now + 0.5);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+            osc.connect(filter); filter.connect(g); g.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 3.3);
+          });
+        };
+        playChord();
+        musicTimer = setInterval(playChord, 3200);
+      } catch (_) {}
+    }
+    function stopMusic() {
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    }
+
+    function stopPlayback() {
+      state.playing = false;
+      cancelAnimationFrame(state.rafId);
+      srcVideo.pause();
+      stopMusic();
+      $("playBtn").textContent = "Play Preview";
+    }
+
+    function seekTo(sec) {
+      const maxD = activeDuration();
+      state.playTime = Math.max(0, Math.min(maxD, Number(sec) || 0));
+      if (!state.usingDemo && srcVideo.readyState >= 1) {
+        srcVideo.currentTime = Math.min(state.videoDuration, state.playTime);
+      }
+      drawFrame(state.playTime);
+    }
+
+    function tick(now) {
+      if (!state.playing) return;
+      const dt = Math.min(0.1, (now - state.lastTick) / 1000);
+      state.lastTick = now;
+      const maxD = activeDuration();
+      if (!state.usingDemo && !srcVideo.paused) {
+        state.playTime = Math.min(maxD, srcVideo.currentTime);
+      } else {
+        state.playTime += dt;
+      }
+      if (state.playTime >= maxD) {
+        state.playTime = maxD;
+        drawFrame(state.playTime);
+        stopPlayback();
+        return;
+      }
+      drawFrame(state.playTime);
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
+      if (state.playing) { stopPlayback(); return; }
+      if (state.playTime >= activeDuration() - 0.2) state.playTime = 0;
+      state.playing = true;
+      state.lastTick = performance.now();
+      $("playBtn").textContent = "Pause";
+      if (!state.usingDemo) {
+        srcVideo.muted = !state.origAudio;
+        srcVideo.currentTime = state.playTime;
+        srcVideo.play().catch(() => {});
+      }
+      startMusic();
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    // ==================== EXPORT VIDEO & .SRT ====================
+    async function exportVideo(format) {
+      if (state.exporting) return;
+      state.format = format;
+      syncSeg("[data-format]", "format", format);
+      const dur = format === "9:16" ? Math.min(state.videoDuration, SHORT_MAX_SEC) : Math.min(state.videoDuration, 600);
+      const ew = format === "9:16" ? 720 : 1280;
+      const eh = format === "9:16" ? 1280 : 720;
+
+      if (!("MediaRecorder" in window)) {
+        showToast("Video export requires Chrome, Safari 16+, or Edge.");
+        return;
+      }
+      const off = document.createElement("canvas");
+      off.width = ew; off.height = eh;
+      const oCtx = off.getContext("2d");
+      const stream = off.captureStream(24);
+      const mime = ["video/mp4", "video/webm;codecs=vp9", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "video/webm";
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2_500_000 });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+
+      stopPlayback();
+      state.exporting = true;
+      state.cancelExport = false;
+      $("exportProgress").classList.add("active");
+      $("exportLabel").textContent = `Rendering ${format === "9:16" ? "9:16 Short" : "16:9 YouTube"} (${fmtTime(dur)})...`;
+      $("exportBar").style.width = "0%";
+
+      let t = 0;
+      const startReal = performance.now();
+      if (!state.usingDemo) { srcVideo.currentTime = 0; srcVideo.muted = true; await srcVideo.play().catch(() => {}); }
+
+      await new Promise((resolve) => {
+        rec.onstop = resolve;
+        rec.start(250);
+        const step = () => {
+          if (state.cancelExport || t >= dur) {
+            try { rec.stop(); } catch (_) {}
+            return;
+          }
+          t = state.usingDemo ? (performance.now() - startReal) / 1000 : Math.min(dur, srcVideo.currentTime);
+          renderComposite(oCtx, ew, eh, Math.min(dur, t), format);
+          const pct = Math.min(100, Math.round((t / dur) * 100));
+          $("exportBar").style.width = pct + "%";
+          $("exportLabel").textContent = `Rendering ${format} • ${pct}% (${fmtTime(t)} / ${fmtTime(dur)})`;
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+
+      if (!state.usingDemo) srcVideo.pause();
+      state.exporting = false;
+      $("exportProgress").classList.remove("active");
+      if (state.cancelExport) { showToast("Export canceled."); return; }
+
+      const ext = mime.includes("mp4") ? "mp4" : "webm";
+      const blob = new Blob(chunks, { type: mime });
+      const name = `${state.property.id}_${format === "9:16" ? "short" : "video"}.${ext}`;
+      state.lastExportBlob = blob;
+      state.lastExportName = name;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      showToast(`Exported ${name}! Ready to upload to YouTube & WhatsApp.`);
+    }
+
+    function exportSrt() {
+      const fmtSrt = (sec) => {
+        const ms = Math.round((sec % 1) * 1000);
+        const s = Math.floor(sec) % 60;
+        const m = Math.floor(sec / 60) % 60;
+        const h = Math.floor(sec / 3600);
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")},${String(ms).padStart(3, "0")}`;
+      };
+      const out = state.captions.map((c, i) => {
+        const text = state.captionLang === "ml" ? c.ml : state.captionLang === "en" ? c.en : [c.en, c.ml].filter(Boolean).join("\n");
+        return `${i + 1}\n${fmtSrt(c.start)} --> ${fmtSrt(c.end)}\n${text}\n`;
+      }).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([out], { type: "text/plain;charset=utf-8" }));
+      a.download = `${state.property.id}_captions.srt`;
+      a.click();
+      showToast("Downloaded .SRT captions file!");
+    }
+
+    // ==================== VOICEOVER (FREE BROWSER TTS) ====================
+    function speakText(text, lang) {
+      if (!("speechSynthesis" in window)) { showToast("Voice preview not supported in this browser."); return; }
+      window.speechSynthesis.cancel();
+      const vCfg = VOICES[state.voiceKey] || VOICES.priya;
+      const u = new SpeechSynthesisUtterance(String(text || "").replace(/\[[^\]]+\]/g, ""));
+      u.lang = lang || (state.scriptLang === "ml" ? "ml-IN" : "en-IN");
+      u.rate = vCfg.rate; u.pitch = vCfg.pitch;
+      const allV = window.speechSynthesis.getVoices();
+      const exact = allV.find(v => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()) && vCfg.prefer.test(v.name))
+                 || allV.find(v => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+      if (exact) u.voice = exact;
+      $("stopVoBtn").classList.remove("hidden");
+      u.onend = u.onerror = () => $("stopVoBtn").classList.add("hidden");
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== THUMBNAIL RENDERER ====================
+    function renderThumbnail() {
+      const isShort = state.thumbRatio === "9:16";
+      const w = isShort ? 720 : 1280, h = isShort ? 1280 : 720;
+      if (thumbCanvas.width !== w || thumbCanvas.height !== h) { thumbCanvas.width = w; thumbCanvas.height = h; }
+      const st = STYLES[state.styleKey] || STYLES.execwhite;
+      const pr = state.property;
+
+      tCtx.clearRect(0, 0, w, h);
+      const src = state.thumbImg || state.grabbedThumb;
+      if (src) {
+        const ba = src.width / Math.max(1, src.height), ca = w / h;
+        let dw = w, dh = h, dx = 0, dy = 0;
+        if (ba > ca) { dw = h * ba; dx = (w - dw) / 2; } else { dh = w / ba; dy = (h - dh) / 2; }
+        tCtx.drawImage(src, dx, dy, dw, dh);
+      } else {
+        drawArchitecturalScene(tCtx, w, h, Number(state.thumbScene) || 0, 0.2, false);
+      }
+
+      const g = tCtx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "rgba(11,20,32,0.22)"); g.addColorStop(0.5, "rgba(11,20,32,0.04)"); g.addColorStop(1, "rgba(11,20,32,0.68)");
+      tCtx.fillStyle = g; tCtx.fillRect(0, 0, w, h);
+      tCtx.fillStyle = st.primary; tCtx.fillRect(0, 0, w, 12);
+      tCtx.fillStyle = st.accentBright; tCtx.fillRect(0, 12, w, 4);
+
+      // Badge
+      const bTxt = ($("thumbBadge").value || "FOR SALE").toUpperCase();
+      tCtx.font = `800 ${24}px system-ui, sans-serif`;
+      const bw = tCtx.measureText(bTxt).width + 44;
+      tCtx.fillStyle = st.primary; roundRect(tCtx, 42, 42, bw, 50, 8); tCtx.fill();
+      tCtx.fillStyle = st.btnText; tCtx.textAlign = "left"; tCtx.textBaseline = "middle";
+      tCtx.fillText(bTxt, 64, 67);
+
+      // Top-right Brand + ID (stack neatly below badge on 9:16 portrait thumbnails to prevent overlap)
+      const topR = `${state.brand.website}  •  ID: ${pr.id}`;
+      tCtx.font = `700 ${isShort ? 19 : 20}px system-ui, sans-serif`;
+      const rw = tCtx.measureText(topR).width + 38;
+      tCtx.fillStyle = st.bgCard;
+      if (isShort) {
+        roundRect(tCtx, 42, 106, rw, 44, 8); tCtx.fill();
+        tCtx.fillStyle = st.text; tCtx.textAlign = "left";
+        tCtx.fillText(topR, 61, 128);
+      } else {
+        roundRect(tCtx, w - rw - 42, 42, rw, 46, 8); tCtx.fill();
+        tCtx.fillStyle = st.text; tCtx.textAlign = "right";
+        tCtx.fillText(topR, w - 61, 65);
+      }
+
+      // Executive bottom banner
+      const cardH = isShort ? 260 : 196;
+      const cardY = h - cardH - 42;
+      tCtx.fillStyle = st.bgCard; roundRect(tCtx, 42, cardY, w - 84, cardH, 14); tCtx.fill();
+      tCtx.strokeStyle = st.border; tCtx.lineWidth = 2; tCtx.stroke();
+      tCtx.fillStyle = st.accentBright; tCtx.fillRect(42, cardY + 20, 8, cardH - 40);
+
+      tCtx.textAlign = "left";
+      tCtx.fillStyle = st.text; tCtx.font = `800 ${isShort ? 44 : 52}px system-ui, sans-serif`;
+      tCtx.fillText($("thumbHeadline").value || pr.title, 74, cardY + (isShort ? 66 : 62), w - (isShort ? 140 : 410));
+
+      tCtx.fillStyle = st.muted; tCtx.font = `700 ${isShort ? 26 : 26}px system-ui, sans-serif`;
+      tCtx.fillText($("thumbSub").value || areaLine(), 74, cardY + (isShort ? 122 : 114), w - (isShort ? 140 : 410));
+
+      tCtx.fillStyle = st.accent; tCtx.font = `800 ${24}px system-ui, sans-serif`;
+      tCtx.fillText(`WhatsApp: ${fmtPhone(state.brand.phone1)}`, 74, cardY + cardH - 36);
+
+      // Price Block
+      const pTxt = priceShort();
+      tCtx.font = `800 ${46}px system-ui, sans-serif`;
+      const pw = tCtx.measureText(pTxt).width + 58;
+      const px = isShort ? 74 : w - pw - 68;
+      const py = isShort ? cardY + 148 : cardY + (cardH - 86) / 2;
+      if (!isShort) {
+        tCtx.fillStyle = st.primary; roundRect(tCtx, px, py, pw, 86, 12); tCtx.fill();
+        tCtx.fillStyle = st.btnText; tCtx.textAlign = "center";
+        tCtx.fillText(pTxt, px + pw / 2, py + 44);
+      } else {
+        tCtx.fillStyle = st.primary; roundRect(tCtx, w - pw - 68, cardY - 96, pw, 78, 12); tCtx.fill();
+        tCtx.fillStyle = st.btnText; tCtx.textAlign = "center";
+        tCtx.fillText(pTxt, w - pw / 2 - 68, cardY - 56);
+      }
+    }
+
+    // ==================== SCRIPTS, SEO & WHATSAPP SALES ====================
+    function generateScriptsAndSeo() {
+      const pr = state.property, p1 = fmtPhone(state.brand.phone1), p2 = fmtPhone(state.brand.phone2);
+      const isMl = state.scriptLang === "ml";
+      const vName = (VOICES[state.voiceKey] || VOICES.priya).name;
+      const isShort = state.scriptFormat === "2min";
+
+      if (isMl) {
+        $("scriptOutput").value = isShort
+          ? `[2-Min YouTube Short / WhatsApp Status | Voice: ${vName}]\n[0:00–0:15 ഹുക്ക്]\nനമസ്കാരം, ഞാൻ ${vName} — ${state.brand.website}. ${pr.locality}-ൽ ${Number(pr.sqft).toLocaleString()} സ്ക്വയർ ഫീറ്റ് ${pr.bhk} വില്ല (ID: ${pr.id}).\n[0:15–0:55 പ്രധാന കാഴ്ചകൾ]\n${pr.cents} സെന്റ് സ്ഥലം. മോഡുലാർ കിച്ചൻ, വിശാലമായ ലിവിംഗ് റൂം, ${pr.amenities}.\n[0:55–1:40 ലൊക്കേഷൻ & വില]\nസമീപം: ${pr.nearby}. വില ${priceShort()}.\n[1:40–2:00 സൈറ്റ് വിസിറ്റ്]\n"${pr.id}" എന്ന് വാട്സാപ്പ് ചെയ്യൂ: ${p1} | ${p2}.`
+          : `[5-Min Full YouTube Tour | Voice: ${vName}]\n[0:00–0:35 സ്വാഗതം]\nനമസ്കാരം, ഞാൻ ${vName} — ${state.brand.website}. ഇന്ന് കാണുന്നത് ${pr.locality}, ${pr.district}-ലെ ${pr.title} (ID: ${pr.id}).\n[0:35–1:30 എക്സ്റ്റീരിയർ & ഏരിയ]\n${pr.cents} സെന്റിൽ ${Number(pr.sqft).toLocaleString()} സ്ക്വയർ ഫീറ്റ് വീട്. ${pr.facing}.\n[1:30–2:30 ലിവിംഗ് & ഡൈനിംഗ്]\nകുടുംബങ്ങൾക്ക് മികച്ച വെളിച്ചവും വായുസഞ്ചാരവുമുള്ള ഹാൾ.\n[2:30–3:30 മോഡുലാർ കിച്ചൻ & ബെഡ്‌റൂമുകൾ]\n${pr.bhk} ലേഔട്ട്, മികച്ച ഫിനിഷിംഗോട് കൂടിയ കിച്ചനും അറ്റാച്ച്ഡ് ബാത്ത്‌റൂമുകളും.\n[3:30–4:20 സൗകര്യങ്ങളും ലൊക്കേഷനും]\n${pr.amenities}. സമീപം: ${pr.nearby}.\n[4:20–5:00 വില & കോൺടാക്റ്റ്]\nചോദിക്കുന്ന വില ${priceShort()}. "${pr.id}" എന്ന് വാട്സാപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ വിളിക്കൂ: ${p1} | ${p2}.`;
+      } else {
+        $("scriptOutput").value = isShort
+          ? `[2-Min YouTube Short / WhatsApp Status | Voice: ${vName}]\n[0:00–0:15 HOOK]\nLooking for a verified ${pr.bhk} home in ${pr.locality}? Hi, I'm ${vName} from ${state.brand.website} — Property ${pr.id}.\n[0:15–0:55 KEY HIGHLIGHTS]\n${Number(pr.sqft).toLocaleString()} sq.ft. built-up area on ${pr.cents} cents. Step into the modular kitchen, bright living hall, and premium finishes.\n[0:55–1:40 LOCATION & PRICE]\nNear ${pr.nearby}. Asking ${priceShort()}.\n[1:40–2:00 WHATSAPP CTA]\nReply "${pr.id}" on WhatsApp to ${p1} for the Google Maps pin and site visit slot.`
+          : `[5-Min Full YouTube Tour | Voice: ${vName}]\n[0:00–0:35 WELCOME & TRUST HOOK]\nHello, I'm ${vName} from ${state.brand.website}. Welcome to a full 5-minute tour of Property ${pr.id} — ${pr.title} in ${pr.locality}, ${pr.district}.\n[0:35–1:30 EXTERIOR, PLOT & AREA]\nBuilt on ${pr.cents} cents with ${Number(pr.sqft).toLocaleString()} sq.ft. total area and ${pr.facing}.\n[1:30–2:30 LIVING, FOYER & DINING]\nExperience generous ceiling height, natural daylight, and seamless family living spaces.\n[2:30–3:30 MODULAR KITCHEN & BEDROOMS]\nTake a closer look at the modular kitchen setup, utility space, and spacious ${pr.bhk} bedroom suites.\n[3:30–4:20 AMENITIES & CONNECTIVITY]\nIncluded: ${pr.amenities}. Nearby: ${pr.nearby}.\n[4:20–5:00 PRICE & PRIVATE SITE VISIT]\nAsking price: ${priceShort()}. WhatsApp "${pr.id}" to ${p1} or ${p2} for exact Google Maps location and floor details.`;
+      }
+
+      const clip = (s) => s.length <= 96 ? s : s.slice(0, 96).replace(/\s+\S*$/, "").trim();
+      const titles = [
+        clip(`${pr.bhk} Villa in ${pr.locality} | ${Number(pr.sqft).toLocaleString()} Sq.Ft. | ${priceShort()} | ${pr.id}`),
+        clip(`${priceShort()} ${pr.title} — ${pr.cents} Cent Plot | ${pr.locality}`),
+        clip(`${pr.locality}-ൽ ${pr.bhk} വീട് വില്പനയ്ക്ക് | ${priceShort()} | ${pr.id}`),
+        clip(`Tour Inside ${Number(pr.sqft).toLocaleString()} Sq.Ft. ${pr.bhk} Home | ${pr.district}`)
+      ];
+      const box = $("titleOptions"); box.innerHTML = "";
+      titles.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "title-opt"; b.textContent = t;
+        b.addEventListener("click", () => {
+          $("ytTitleInput").value = t;
+          $("ytTitleInput").dataset.manual = "1";
+          updateTitleLen();
+        });
+        box.appendChild(b);
+      });
+      if (!$("ytTitleInput").value || !$("ytTitleInput").dataset.manual) {
+        $("ytTitleInput").value = titles[0];
+        updateTitleLen();
+      }
+
+      $("ytDescOutput").value = `${pr.title} for sale in ${pr.locality}, ${pr.district}, Kerala (Property ID: ${pr.id})
+
+PROPERTY SPECIFICATIONS
+• Built-Up Area: ${Number(pr.sqft).toLocaleString()} sq.ft.
+• Land Area: ${pr.cents} Cents (≈ ${Math.round(Number(pr.cents || 0) * 435.6).toLocaleString()} sq.ft.)
+• Configuration: ${pr.bhk} (${pr.type})
+• Facing & Access: ${pr.facing}
+• Asking Price: ${priceShort()}
+
+AMENITIES
+${pr.amenities.split(",").map(a => "• " + a.trim()).join("\n")}
+
+GOOGLE MAPS LOCATION
+${pr.mapsUrl}
+Nearby: ${pr.nearby}
+
+BOOK A PRIVATE SITE VISIT
+WhatsApp / Call: ${p1} | ${p2}
+Reply with Property ID "${pr.id}" for location pin & floor plan.
+Website: https://${state.brand.website}
+
+#KeralaRealEstate #${pr.district.replace(/\s+/g, "")} #keralapropertystar #HomeTour`;
+    }
+
+    function updateTitleLen() {
+      const len = $("ytTitleInput").value.length;
+      $("ytTitleLen").textContent = len;
+      $("ytTitleLen").classList.toggle("badge-over", len > 100);
+    }
+
+    function updateWhatsAppHub() {
+      const pr = state.property, p1 = fmtPhone(state.brand.phone1), p2 = fmtPhone(state.brand.phone2);
+      const yt = $("waYtUrl").value.trim();
+      const ml = state.waLang === "ml";
+      let msg = "";
+      if (ml) {
+        if (state.waTpl === "followup") {
+          msg = `നമസ്കാരം! *${pr.locality}*-ലെ *${pr.title}* (*ID: ${pr.id}*) വില്ലയെക്കുറിച്ച് അന്വേഷിച്ചിരുന്നല്ലോ.\n\n` +
+                `വിസ്തീർണ്ണം: *${Number(pr.sqft).toLocaleString()} Sq.Ft.* | സ്ഥലം: *${pr.cents} സെന്റ്*\n` +
+                `ചോദിക്കുന്ന വില: *${priceShort()}*\n\n` +
+                `ഈ ആഴ്ച നേരിട്ട് സൈറ്റ് വിസിറ്റ് ചെയ്യാൻ 2 സമയം ഒഴിവുണ്ട് (രാവിലെ 10:30 / വൈകുന്നേരം 4:30). ബുക്ക് ചെയ്യട്ടെ?\n\n` +
+                `വിളിക്കൂ / വാട്സാപ്പ്: ${p1} | ${p2}\n${pr.mapsUrl}`;
+        } else if (state.waTpl === "status") {
+          msg = `പുതിയ വെരിഫൈഡ് ലിസ്റ്റിംഗ് — *${pr.id}*\n${pr.locality}-ൽ ${pr.bhk} വീട് • ${Number(pr.sqft).toLocaleString()} Sq.Ft. • ${pr.cents} സെന്റ്\nവില: *${priceShort()}*\n\n5 മിനിറ്റ് വീഡിയോ ടൂറിനും ഗൂഗിൾ മാപ്പ് ലൊക്കേഷനും *"${pr.id}"* എന്ന് റിപ്ലൈ ചെയ്യൂ!\n${p1} | ${state.brand.website}`;
+        } else {
+          msg = `*${pr.title}*\n` +
+                `പ്രോപ്പർട്ടി ഐഡി: *${pr.id}*\n` +
+                `വില: *${priceShort()}*\n` +
+                `വിസ്തീർണ്ണം: *${Number(pr.sqft).toLocaleString()} Sq.Ft.* | സ്ഥലം: *${pr.cents} സെന്റ്*\n` +
+                `ഫേസിംഗ് / റോഡ്: ${pr.facing}\n` +
+                `സ്ഥലം: ${pr.locality}, ${pr.district}\n` +
+                `സൗകര്യങ്ങൾ: ${pr.amenities}\n` +
+                `ഗൂഗിൾ മാപ്പ്: ${pr.mapsUrl}\n` +
+                (yt ? `വീഡിയോ ടൂർ കാണൂ: ${yt}\n` : "") +
+                `\nവിളിക്കൂ / വാട്സാപ്പ്: ${p1} | ${p2}\nവെബ്സൈറ്റ്: ${state.brand.website}\n\n_സൈറ്റ് വിസിറ്റ് ബുക്ക് ചെയ്യാൻ "${pr.id}" എന്ന് റിപ്ലൈ ചെയ്യൂ._`;
+        }
+      } else {
+        if (state.waTpl === "followup") {
+          msg = `Hello! Checking in on *${pr.title}* (*ID: ${pr.id}*) in ${pr.locality}.\n\n` +
+                `Area: *${Number(pr.sqft).toLocaleString()} sq.ft.* on *${pr.cents} cents*\n` +
+                `Price: *${priceShort()}*\n\n` +
+                `We have 2 private site-visit slots open this week (Morning 10:30 AM / Evening 4:30 PM). Would you like me to reserve one for you?\n\n` +
+                `Call / WhatsApp: ${p1} | ${p2}\n${pr.mapsUrl}`;
+        } else if (state.waTpl === "status") {
+          msg = `NEW VERIFIED LISTING — *${pr.id}*\n${pr.bhk} • ${Number(pr.sqft).toLocaleString()} sq.ft. • ${pr.locality}\nPrice: *${priceShort()}*\n\nReply *"${pr.id}"* for full 5-min video tour, floor plan & Google Maps pin!\n${p1} | ${state.brand.website}`;
+        } else {
+          msg = `*${pr.title.toUpperCase()}*\n` +
+                `Property ID: *${pr.id}*\n` +
+                `Price: *${priceShort()}*\n` +
+                `Area: *${Number(pr.sqft).toLocaleString()} sq.ft.* | Plot: *${pr.cents} cents*\n` +
+                `Facing / Road: ${pr.facing}\n` +
+                `Location: ${pr.locality}, ${pr.district}\n` +
+                `Amenities: ${pr.amenities}\n` +
+                `Maps: ${pr.mapsUrl}\n` +
+                (yt ? `Watch Full Tour: ${yt}\n` : "") +
+                `\nCall / WhatsApp: ${p1} | ${p2}\nWebsite: ${state.brand.website}\n\n_Reply "${pr.id}" to schedule your private site visit._`;
+        }
+      }
+      $("waMessageOutput").value = msg;
+      const enc = encodeURIComponent(msg);
+      $("waLink1").href = `https://wa.me/${waDigits(state.brand.phone1)}?text=${enc}`;
+      $("waLink2").href = `https://wa.me/${waDigits(state.brand.phone2)}?text=${enc}`;
+    }
+
+    // ==================== UI RENDER HELPERS ====================
+    function syncSeg(selector, _unused, activeVal) {
+      document.querySelectorAll(selector).forEach(b => {
+        const val = b.dataset.format || b.dataset.capLang || b.dataset.speechLang || b.dataset.style || b.dataset.scriptLang || b.dataset.thumbRatio || b.dataset.waTpl || b.dataset.waLang;
+        b.dataset.active = String(val === activeVal);
+      });
+    }
+
+    function renderPopupChips() {
+      const box = $("popupChipStrip");
+      box.innerHTML = "";
+      $("popupCountLabel").textContent = `${state.popups.length} trigger${state.popups.length === 1 ? "" : "s"}`;
+      state.popups.sort((a, b) => a.start - b.start).forEach((p, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "popup-chip";
+        chip.innerHTML = `<span class="t">${fmtTime(p.start)}</span><span>${p.title}</span><button type="button" class="x" title="Remove" aria-label="Remove trigger">×</button>`;
+        chip.addEventListener("click", (e) => {
+          if (e.target.classList.contains("x")) {
+            state.popups.splice(idx, 1);
+            renderPopupChips();
+            drawFrame(state.playTime);
+            return;
+          }
+          seekTo(p.start + (p.end - p.start) * 0.58);
+        });
+        box.appendChild(chip);
+      });
+    }
+
+    function renderCueList() {
+      const box = $("cueList");
+      box.innerHTML = "";
+      state.captions.forEach((c, idx) => {
+        const div = document.createElement("div");
+        div.className = "cue-item";
+        div.innerHTML = `
+          <div class="cue-top">
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input type="number" step="0.5" min="0" value="${c.start}" data-f="start" />
+              <span>–</span>
+              <input type="number" step="0.5" min="0" value="${c.end}" data-f="end" />
+              <span>s</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" style="padding:2px 7px; font-size:10.5px;" data-go>Go</button>
+              <button type="button" class="btn btn-sm" style="padding:2px 7px; font-size:10.5px;" data-del>×</button>
+            </div>
+          </div>
+          <input type="text" class="input" style="padding:5px 8px; font-size:12px;" value="${c.en.replace(/"/g, "&quot;")}" placeholder="English caption" data-f="en" />
+          <input type="text" class="input" style="padding:5px 8px; font-size:12px;" value="${c.ml.replace(/"/g, "&quot;")}" placeholder="മലയാളം caption" data-f="ml" />
+        `;
+        div.querySelector("[data-go]").addEventListener("click", () => seekTo(c.start + 0.5));
+        div.querySelector("[data-del]").addEventListener("click", () => { state.captions.splice(idx, 1); renderCueList(); drawFrame(state.playTime); });
+        div.querySelectorAll("[data-f]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const k = inp.dataset.f;
+            c[k] = (k === "start" || k === "end") ? Number(inp.value) : inp.value;
+            drawFrame(state.playTime);
+          });
+        });
+        box.appendChild(div);
+      });
+    }
+
+    function syncPropertyForm() {
+      const pr = state.property;
+      $("propTitle").value = pr.title;
+      $("propId").value = pr.id;
+      $("idPreview").textContent = pr.id;
+      $("propType").value = pr.type;
+      $("propSqft").value = pr.sqft;
+      $("propCents").value = pr.cents;
+      $("propPrice").value = pr.price;
+      $("propPriceUnit").value = pr.priceUnit;
+      $("propBhk").value = pr.bhk;
+      $("propFacing").value = pr.facing;
+      $("propLocality").value = pr.locality;
+      $("propDistrict").value = pr.district;
+      $("propAmenities").value = pr.amenities;
+      $("propNearby").value = pr.nearby;
+      $("propMapsUrl").value = pr.mapsUrl;
+      $("brandWebsite").value = state.brand.website;
+      $("brandPhone1").value = state.brand.phone1;
+      $("brandPhone2").value = state.brand.phone2;
+    }
+
+    function onPropertyUpdated() {
+      $("idPreview").textContent = state.property.id;
+      generateScriptsAndSeo();
+      updateWhatsAppHub();
+      renderThumbnail();
+      drawFrame(state.playTime);
+    }
+
+    // ==================== EVENT WIRING ====================
+    // Tabs
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tgt = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tgt}`));
+        if (tgt === "thumbnail") renderThumbnail();
+        if (tgt === "whatsapp") updateWhatsAppHub();
+        if (tgt === "studio") drawFrame(state.playTime);
+      });
+    });
+
+    // Video upload & drag/drop
+    function loadVideoFile(file) {
+      if (!file) return;
+      if (state.videoUrl && state.videoUrl.startsWith("blob:")) URL.revokeObjectURL(state.videoUrl);
+      state.videoUrl = URL.createObjectURL(file);
+      state.usingDemo = false;
+      $("mediaBadge").textContent = "Loading...";
+      srcVideo.src = state.videoUrl;
+      srcVideo.load();
+      srcVideo.onloadedmetadata = () => {
+        state.videoDuration = Math.max(2, srcVideo.duration || 30);
+        state.format = srcVideo.videoHeight > srcVideo.videoWidth ? "9:16" : "16:9";
+        syncSeg("[data-format]", null, state.format);
+        $("mediaBadge").textContent = `Loaded • ${fmtTime(state.videoDuration)}`;
+        $("mediaBadge").classList.add("loaded");
+        seedDefaultContent();
+        renderCueList();
+        renderPopupChips();
+        srcVideo.currentTime = Math.min(2, state.videoDuration * 0.15);
+        srcVideo.onseeked = () => { srcVideo.onseeked = null; grabVideoFrame(); drawFrame(0); };
+        showToast(`Loaded "${file.name}" (${fmtTime(state.videoDuration)})`);
+      };
+      srcVideo.onerror = () => {
+        state.usingDemo = true;
+        $("mediaBadge").textContent = "Sample Tour Ready";
+        $("mediaBadge").classList.remove("loaded");
+        showToast("Format not playable here — try MP4 (H.264).");
+      };
+    }
+    $("videoFileInput").addEventListener("change", (e) => { loadVideoFile(e.target.files?.[0]); e.target.value = ""; });
+    $("uploadDrop").addEventListener("dragover", (e) => { e.preventDefault(); $("uploadDrop").classList.add("dragover"); });
+    $("uploadDrop").addEventListener("dragleave", () => $("uploadDrop").classList.remove("dragover"));
+    $("uploadDrop").addEventListener("drop", (e) => { e.preventDefault(); $("uploadDrop").classList.remove("dragover"); loadVideoFile(e.dataTransfer?.files?.[0]); });
+    $("useSampleBtn").addEventListener("click", () => {
+      stopPlayback();
+      state.usingDemo = true;
+      state.videoDuration = DEFAULT_TOUR_SEC;
+      state.playTime = 0;
+      $("mediaBadge").textContent = "Sample Tour Ready";
+      $("mediaBadge").classList.remove("loaded");
+      seedDefaultContent();
+      renderCueList();
+      renderPopupChips();
+      drawFrame(0);
+      showToast("Loaded 5-minute architectural villa sample!");
+    });
+
+    // Format, Caption Language, Speech Language, Style, Controls
+    document.querySelectorAll("[data-format]").forEach(b => b.addEventListener("click", () => {
+      state.format = b.dataset.format; syncSeg("[data-format]", null, state.format);
+      if (state.playTime > activeDuration()) state.playTime = 0;
+      drawFrame(state.playTime);
+      showToast(state.format === "9:16" ? "9:16 Short mode (max 2 min)" : "16:9 YouTube Video mode (5 min avg)");
+    }));
+    document.querySelectorAll("[data-cap-lang]").forEach(b => b.addEventListener("click", () => {
+      state.captionLang = b.dataset.capLang; syncSeg("[data-cap-lang]", null, state.captionLang); drawFrame(state.playTime);
+    }));
+    document.querySelectorAll("[data-speech-lang]").forEach(b => b.addEventListener("click", () => {
+      state.speechLang = b.dataset.speechLang; syncSeg("[data-speech-lang]", null, state.speechLang);
+    }));
+    document.querySelectorAll("[data-style]").forEach(b => b.addEventListener("click", () => {
+      state.styleKey = b.dataset.style; syncSeg("[data-style]", null, state.styleKey); drawFrame(state.playTime); renderThumbnail();
+      showToast(`Applied ${STYLES[state.styleKey].name} style`);
+    }));
+
+    $("playBtn").addEventListener("click", togglePlay);
+    $("restartBtn").addEventListener("click", () => { seekTo(0); if (!state.playing) togglePlay(); });
+    $("playVoBtn").addEventListener("click", () => { seekTo(0); if (!state.playing) togglePlay(); speakText($("scriptOutput").value, state.scriptLang === "ml" ? "ml-IN" : "en-IN"); });
+    $("seekSlider").addEventListener("input", () => seekTo($("seekSlider").value));
+    $("musicSelect").addEventListener("change", () => { state.music = $("musicSelect").value; if (state.playing) startMusic(); });
+    $("origAudioToggle").addEventListener("change", () => { state.origAudio = $("origAudioToggle").checked; srcVideo.muted = !state.origAudio; });
+    $("autoBrollToggle").addEventListener("change", () => { state.autoBroll = $("autoBrollToggle").checked; drawFrame(state.playTime); });
+    $("showBannerToggle").addEventListener("change", () => { state.showBanner = $("showBannerToggle").checked; drawFrame(state.playTime); });
+    $("showLowerThirdToggle").addEventListener("change", () => { state.showLowerThird = $("showLowerThirdToggle").checked; drawFrame(state.playTime); });
+    $("showIntroOutroToggle").addEventListener("change", () => { state.showIntroOutro = $("showIntroOutroToggle").checked; drawFrame(state.playTime); });
+    $("showIdToggle").addEventListener("change", () => { state.showId = $("showIdToggle").checked; drawFrame(state.playTime); });
+    $("overlayBannerInput").addEventListener("input", () => { state.overlayBanner = $("overlayBannerInput").value; drawFrame(state.playTime); });
+    $("capSizeSlider").addEventListener("input", () => { state.capSize = Number($("capSizeSlider").value); $("capSizeVal").textContent = Math.round(state.capSize * 100) + "%"; drawFrame(state.playTime); });
+    $("gradeSelect").addEventListener("change", () => { state.grade = $("gradeSelect").value; drawFrame(state.playTime); });
+
+    // Smart Pop-Up Speech & Quick Triggers
+    $("applyTranscriptBtn").addEventListener("click", () => applyTranscriptToStudio($("transcriptInput").value));
+    $("loadDemoSpeechBtn").addEventListener("click", () => {
+      const sample = "തൃപ്പൂണിത്തുറയിൽ വെരിഫൈ ചെയ്ത 4 BHK വില്ല വില്പനയ്ക്ക്. 8.4 സെന്റിൽ 3,500 സ്ക്വയർ ഫീറ്റ് വീട്. ഇതാണ് ഗ്രാനൈറ്റ് ഐലൻഡോട് കൂടിയ മോഡുലാർ കിച്ചൻ. വിശാലമായ ലിവിംഗ് ഹാളും ഡൈനിംഗ് ഏരിയയും. ചോദിക്കുന്ന വില 1.45 കോടി, ഇൻഫോപാർക്കിനും മെട്രോയ്ക്കും സമീപം.";
+      $("transcriptInput").value = sample;
+      applyTranscriptToStudio(sample);
+    });
+    $("loadDemoEnBtn").addEventListener("click", () => {
+      const sample = "Welcome to this luxury 4 BHK villa in Tripunithura. It offers 3,500 square feet built-up area on 8.4 cents. Here is the modern modular kitchen with granite island. Next is the bright living room and dining hall. Asking price is 1.45 Crore near Infopark and Tripunithura Metro.";
+      $("transcriptInput").value = sample;
+      applyTranscriptToStudio(sample);
+    });
+    document.querySelectorAll("[data-quick-pop]").forEach(b => b.addEventListener("click", () => {
+      const t = Math.max(4, Math.min(activeDuration() - 8, state.playTime < 4 ? 10 : state.playTime));
+      const pop = buildPopupFromSpec(b.dataset.quickPop, "", t, t + 5.5);
+      state.popups.push(pop);
+      renderPopupChips();
+      seekTo(t + 3.2);
+      showToast(`Added ${pop.title} animation at ${fmtTime(t)}!`);
+    }));
+
+    // Live Speech Recognition (Capture Voice from Video & Mic Only)
+    let activeRec = null;
+    function startSpeechCapture(playVideoAloud) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Live speech capture isn't supported here — use Chrome on Android or paste text above.", 4000);
+        return;
+      }
+      if (activeRec) {
+        activeRec.stop();
+        if (playVideoAloud && state.playing) stopPlayback();
+        return;
+      }
+      const rec = new SR();
+      activeRec = rec;
+      rec.lang = state.speechLang;
+      rec.continuous = true;
+      rec.interimResults = false;
+      let acc = "";
+      rec.onstart = () => {
+        $("listenBadge").classList.remove("hidden");
+        $("listenText").textContent = state.speechLang === "ml-IN" ? "Listening മലയാളം..." : "Listening EN...";
+        $(playVideoAloud ? "captureVideoVoiceBtn" : "micOnlyBtn").textContent = "Stop Listening";
+        if (playVideoAloud) {
+          state.playTime = 0;
+          if (!state.usingDemo) { srcVideo.currentTime = 0; srcVideo.muted = false; srcVideo.volume = 0.9; }
+          if (!state.playing) togglePlay();
+        }
+      };
+      rec.onresult = (e) => {
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (!e.results[i].isFinal) continue;
+          const phrase = e.results[i][0].transcript.trim();
+          if (!phrase) continue;
+          acc = (acc + " " + phrase).trim();
+          $("transcriptInput").value = acc;
+          applyTranscriptToStudio(acc);
+        }
+      };
+      rec.onerror = () => showToast("Mic unavailable or permission denied — paste spoken words instead.");
+      rec.onend = () => {
+        activeRec = null;
+        $("listenBadge").classList.add("hidden");
+        $("captureVideoVoiceBtn").textContent = "വീഡിയോയിൽ നിന്ന് ശബ്ദം എടുക്കൂ";
+        $("micOnlyBtn").textContent = "Mic Only";
+      };
+      rec.start();
+    }
+    $("captureVideoVoiceBtn").addEventListener("click", () => startSpeechCapture(true));
+    $("micOnlyBtn").addEventListener("click", () => startSpeechCapture(false));
+
+    // Cue editor actions
+    $("addCueBtn").addEventListener("click", () => {
+      const st = Number(state.playTime.toFixed(1));
+      state.captions.push({ id: "c_" + Date.now(), start: st, end: Number(Math.min(activeDuration(), st + 4).toFixed(1)), en: "New caption line", ml: "പുതിയ സബ്ടൈറ്റിൽ" });
+      renderCueList();
+    });
+    $("resetCuesBtn").addEventListener("click", () => { seedDefaultContent(); renderCueList(); renderPopupChips(); drawFrame(state.playTime); showToast("Restored smart default tour cues & pop-ups."); });
+
+    // Export actions
+    $("export169Btn").addEventListener("click", () => exportVideo("16:9"));
+    $("export916Btn").addEventListener("click", () => exportVideo("9:16"));
+    $("exportSrtBtn").addEventListener("click", exportSrt);
+    $("cancelExportBtn").addEventListener("click", () => { state.cancelExport = true; });
+
+    // Property & Brand inputs
+    [
+      ["propTitle", "title"], ["propId", "id"], ["propType", "type"], ["propSqft", "sqft"],
+      ["propCents", "cents"], ["propPrice", "price"], ["propPriceUnit", "priceUnit"], ["propBhk", "bhk"],
+      ["propFacing", "facing"], ["propLocality", "locality"], ["propDistrict", "district"],
+      ["propAmenities", "amenities"], ["propNearby", "nearby"], ["propMapsUrl", "mapsUrl"]
+    ].forEach(([id, key]) => {
+      $(id).addEventListener("input", () => { state.property[key] = $(id).value; onPropertyUpdated(); });
+    });
+    [["brandWebsite", "website"], ["brandPhone1", "phone1"], ["brandPhone2", "phone2"]].forEach(([id, key]) => {
+      $(id).addEventListener("input", () => { state.brand[key] = $(id).value; onPropertyUpdated(); });
+    });
+    $("voVoiceSelect").addEventListener("change", () => { state.voiceKey = $("voVoiceSelect").value; generateScriptsAndSeo(); });
+    $("buildMapBtn").addEventListener("click", () => {
+      state.property.mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(state.property.locality + " " + state.property.district + " Kerala")}`;
+      $("propMapsUrl").value = state.property.mapsUrl;
+      onPropertyUpdated();
+      showToast("Google Maps link generated!");
+    });
+
+    // Script & SEO
+    document.querySelectorAll("[data-script-lang]").forEach(b => b.addEventListener("click", () => {
+      state.scriptLang = b.dataset.scriptLang; syncSeg("[data-script-lang]", null, state.scriptLang); generateScriptsAndSeo();
+    }));
+    $("scriptFormatSelect").addEventListener("change", () => { state.scriptFormat = $("scriptFormatSelect").value; generateScriptsAndSeo(); });
+    $("previewScriptVoBtn").addEventListener("click", () => speakText($("scriptOutput").value, state.scriptLang === "ml" ? "ml-IN" : "en-IN"));
+    $("stopVoBtn").addEventListener("click", () => { window.speechSynthesis.cancel(); $("stopVoBtn").classList.add("hidden"); });
+    $("syncScriptBtn").addEventListener("click", () => {
+      const cleaned = $("scriptOutput").value.replace(/\[[^\]]+\]/g, "").trim();
+      $("transcriptInput").value = cleaned;
+      applyTranscriptToStudio(cleaned);
+      document.querySelector('[data-tab="studio"]').click();
+    });
+    $("regenSeoBtn").addEventListener("click", () => { delete $("ytTitleInput").dataset.manual; generateScriptsAndSeo(); showToast("SEO titles & description refreshed!"); });
+    $("ytTitleInput").addEventListener("input", () => { $("ytTitleInput").dataset.manual = "1"; updateTitleLen(); });
+
+    async function copy(val, lbl) {
+      try { await navigator.clipboard.writeText(val); showToast(`${lbl} copied!`); }
+      catch { showToast("Select and copy text manually."); }
+    }
+    $("copyScriptBtn").addEventListener("click", () => copy($("scriptOutput").value, "Script"));
+    $("copyTitleBtn").addEventListener("click", () => copy($("ytTitleInput").value, "Title"));
+    $("copyDescBtn").addEventListener("click", () => copy($("ytDescOutput").value, "Description"));
+
+    // Thumbnail controls
+    function grabVideoFrame() {
+      const c = document.createElement("canvas");
+      c.width = 1280; c.height = 720;
+      const g = c.getContext("2d");
+      if (!state.usingDemo && srcVideo.readyState >= 2) g.drawImage(srcVideo, 0, 0, 1280, 720);
+      else drawArchitecturalScene(g, 1280, 720, Number(state.thumbScene) || 0, 0.2, false);
+      state.grabbedThumb = c; state.thumbImg = null;
+      renderThumbnail();
+    }
+    document.querySelectorAll("[data-thumb-ratio]").forEach(b => b.addEventListener("click", () => {
+      state.thumbRatio = b.dataset.thumbRatio; syncSeg("[data-thumb-ratio]", null, state.thumbRatio); renderThumbnail();
+    }));
+    $("thumbScene").addEventListener("change", () => { state.thumbScene = Number($("thumbScene").value); state.thumbImg = null; state.grabbedThumb = null; renderThumbnail(); });
+    ["thumbBadge", "thumbHeadline", "thumbSub"].forEach(id => $(id).addEventListener("input", renderThumbnail));
+    $("grabVideoFrameBtn").addEventListener("click", () => { grabVideoFrame(); showToast("Grabbed current video frame!"); });
+    $("thumbPhotoInput").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => { state.thumbImg = img; renderThumbnail(); };
+      img.src = URL.createObjectURL(f);
+    });
+    $("autoThumbBtn").addEventListener("click", () => {
+      $("thumbHeadline").value = `${state.property.bhk} ${state.property.type === "plot" ? "PRIME PLOT" : "LUXURY VILLA"}`;
+      $("thumbSub").value = `${Number(state.property.sqft).toLocaleString()} Sq.Ft. • ${state.property.locality}`;
+      renderThumbnail();
+    });
+    $("downloadThumbBtn").addEventListener("click", () => {
+      renderThumbnail();
+      const a = document.createElement("a");
+      a.download = `${state.property.id}_thumbnail.png`;
+      a.href = thumbCanvas.toDataURL("image/png");
+      a.click();
+      showToast("Downloaded PNG thumbnail!");
+    });
+
+    // WhatsApp Sales Hub
+    document.querySelectorAll("[data-wa-tpl]").forEach(b => b.addEventListener("click", () => {
+      state.waTpl = b.dataset.waTpl; syncSeg("[data-wa-tpl]", null, state.waTpl); updateWhatsAppHub();
+    }));
+    document.querySelectorAll("[data-wa-lang]").forEach(b => b.addEventListener("click", () => {
+      state.waLang = b.dataset.waLang; syncSeg("[data-wa-lang]", null, state.waLang); updateWhatsAppHub();
+    }));
+    $("waYtUrl").addEventListener("input", updateWhatsAppHub);
+    $("copyWaBtn").addEventListener("click", () => copy($("waMessageOutput").value, "WhatsApp message"));
+    $("sendBuyerWaBtn").addEventListener("click", () => {
+      const num = waDigits($("waBuyerPhone").value);
+      if (num.length < 10) { showToast("Enter a valid 10-digit WhatsApp number."); return; }
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent($("waMessageOutput").value)}`, "_blank", "noopener,noreferrer");
+    });
+    $("nativeShareBtn").addEventListener("click", async () => {
+      const text = $("waMessageOutput").value;
+      const files = [];
+      if (state.lastExportBlob) {
+        files.push(new File([state.lastExportBlob], state.lastExportName || "tour.mp4", { type: state.lastExportBlob.type || "video/mp4" }));
+      } else {
+        await new Promise(res => thumbCanvas.toBlob(b => { if (b) files.push(new File([b], `${state.property.id}.png`, { type: "image/png" })); res(); }, "image/png"));
+      }
+      if (navigator.share) {
+        try {
+          if (files.length && navigator.canShare && navigator.canShare({ files })) await navigator.share({ title: state.property.title, text, files });
+          else await navigator.share({ title: state.property.title, text });
+          return;
+        } catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      window.open(`https://wa.me/${waDigits(state.brand.phone1)}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Lightweight localStorage persistence for daily fast use
+    const STORE_KEY = "kerala_properties_studio_v1";
+    function persistMeta() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ property: state.property, brand: state.brand })); } catch (_) {}
+    }
+    const _origUpdated = onPropertyUpdated;
+    onPropertyUpdated = function() { persistMeta(); _origUpdated(); };
+
+    // ==================== BOOTSTRAP ====================
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved && saved.brand) state.brand = { ...state.brand, ...saved.brand };
+      if (saved && saved.property) state.property = { ...state.property, ...saved.property };
+    } catch (_) {}
+    seedDefaultContent();
+    syncPropertyForm();
+    renderCueList();
+    renderPopupChips();
+    generateScriptsAndSeo();
+    updateWhatsAppHub();
+    renderThumbnail();
+    // Show first live frame immediately
+    drawFrame(0);
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  })();
+  </script>
+</body>
+</html>

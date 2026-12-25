@@ -1,0 +1,9 @@
+{
+  "name": "Kerala Properties Studio",
+  "short_name": "KPS Studio",
+  "description": "Free, Malayalam-first business real estate video editor for keralapropertystar.com",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f2942"
+}
