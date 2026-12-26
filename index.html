@@ -23,7 +23,7 @@
       --navy: #0f2942;
       --navy-hover: #173a5c;
       --navy-soft: #eef3f8;
-      --gold: #b5892a;
+      --gold: #9a6f14;
       --gold-bright: #c9a24b;
       --gold-soft: #fbf5e6;
       --wa: #16a34a;
@@ -139,7 +139,7 @@
     .stage-area {
       flex: 1; min-height: 0;
       display: flex; align-items: center; justify-content: center;
-      padding: 14px 16px 8px; position: relative; overflow: hidden;
+      padding: 12px 16px; position: relative; overflow: hidden;
     }
     .canvas-shell {
       background: #0b1420; border-radius: 10px; overflow: hidden;
@@ -148,7 +148,9 @@
       max-width: 100%; max-height: 100%;
     }
     .canvas-shell canvas {
-      display: block; max-width: 100%; max-height: 100%;
+      display: block;
+      max-width: 100%;
+      max-height: calc(100dvh - var(--topbar-h) - var(--timeline-h) - 78px);
       width: auto; height: auto;
     }
 
@@ -302,7 +304,7 @@
       background: var(--subtle); display: grid; gap: 5px;
     }
     .cap-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10.5px; }
-    .cap-top input[type="number"] { width: 52px; border: 1px solid var(--border-strong); border-radius: 4px; padding: 2px 4px; font-family: var(--mono); font-size: 10.5px; background: #fff; }
+    .cap-top input[type="number"] { width: 66px; border: 1px solid var(--border-strong); border-radius: 4px; padding: 2px 4px; font-family: var(--mono); font-size: 10.5px; background: #fff; }
 
     .chip-list { display: flex; flex-wrap: wrap; gap: 5px; }
     .pop-chip {
@@ -376,14 +378,21 @@
     /* ===== MOBILE RESPONSIVE (<= 880px) ===== */
     @media (max-width: 880px) {
       .app { height: auto; min-height: 100dvh; overflow: visible; }
+      .topbar { height: auto; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+      .tb-left { flex: 1; min-width: 0; }
+      .tb-right { flex-shrink: 0; gap: 5px; }
+      .tb-center { order: 3; width: 100%; justify-content: center; }
+      .tb-center .seg { width: 100%; }
+      .tb-center .seg button { flex: 1; }
+      .brand-name { font-size: 13px; }
       .brand-tag, .pill-status { display: none; }
       .workspace {
         display: flex; flex-direction: column; overflow: visible;
       }
       .stage-col { order: 1; }
-      .stage-area { padding: 8px; min-height: 200px; }
-      .canvas-shell { width: 100%; }
-      .canvas-shell canvas { max-height: 360px; }
+      .stage-area { padding: 8px; min-height: 190px; }
+      .canvas-shell { width: auto; max-width: 100%; }
+      .canvas-shell canvas { max-height: 360px; max-width: 100%; }
       .timeline { order: 2; height: 158px; }
       .rail {
         order: 3; flex-direction: row; width: 100%; overflow-x: auto;
@@ -488,7 +497,7 @@
             <strong>Quick Workflow (VEED Style):</strong><br/>
             1. Upload raw video (5m YT or 2m Short).<br/>
             2. Open <strong>Subtitles</strong> → speak/paste Malayalam to auto-create captions &amp; <strong>Kitchen / 3,500 Sq.Ft.</strong> pop-ups.<br/>
-            3. Use <strong>Split</strong> &amp; <strong>Delete Clip</strong> on the timeline below to cut bad takes.<br/>
+            3. Use <strong>Split</strong> &amp; <strong>Cut Clip</strong> on the timeline below to cut bad takes.<br/>
             4. Tap <strong>Export</strong> → share via <strong>WhatsApp</strong>!
           </div>
 
@@ -1166,30 +1175,37 @@
 
       state.captions = parts.slice(0,80).map((ln,i)=>{
         let mlTxt = hasMl ? ln : `${state.property.locality} • ${priceShort()}`;
+        let enTxt = hasMl ? `${state.property.bhk} • ${state.property.locality}` : ln;
         if (!hasMl) {
           if (/kitchen|modular/i.test(ln)) mlTxt = "ഗ്രാനൈറ്റ് ഐലൻഡോട് കൂടിയ മോഡുലാർ കിച്ചൻ";
           else if (/sq|cent/i.test(ln)) mlTxt = `${state.property.cents} സെന്റിൽ ${Number(state.property.sqft).toLocaleString()} സ്ക്വയർ ഫീറ്റ് വീട്`;
           else if (/living|hall/i.test(ln)) mlTxt = "വിശാലമായ ലിവിംഗ് ഹാളും ഡൈനിംഗ് ഏരിയയും";
           else if (/price|cr|lakh/i.test(ln)) mlTxt = `വില ${priceShort()} • WA ${fmtPhone(state.brand.phone1)}`;
           else if (/bhk|villa/i.test(ln)) mlTxt = `${state.property.locality}-ൽ വെരിഫൈ ചെയ്ത ${state.property.bhk} വില്ല`;
+        } else {
+          if (/കിച്ചൻ|കിച്ചൺ|അടുക്കള|മോഡുലാർ/i.test(ln)) enTxt = "Modern modular kitchen with granite island";
+          else if (/സ്ക്വയർ|ചതുരശ്ര|സെന്റ്/i.test(ln)) enTxt = `${Number(state.property.sqft).toLocaleString()} Sq.Ft. on ${state.property.cents} cents`;
+          else if (/ലിവിംഗ്|ഹാൾ|ഡൈനിംഗ്/i.test(ln)) enTxt = "Spacious living room & dining hall";
+          else if (/വില|കോടി|ലക്ഷം/i.test(ln)) enTxt = `Asking ${priceShort()} • WA ${fmtPhone(state.brand.phone1)}`;
+          else if (/വില്ല|bhk|ബെഡ്/i.test(ln)) enTxt = `Verified ${state.property.bhk} villa in ${state.property.locality}`;
         }
-        return { id:"c_"+i, start:Number((bStart+i*step).toFixed(1)), end:Number((i===parts.length-1?bEnd:bStart+(i+1)*step).toFixed(1)), en:hasMl?`${state.property.locality} • ${priceShort()}`:ln, ml:mlTxt };
+        return { id:"c_"+i, start:Number((bStart+i*step).toFixed(1)), end:Number((i===parts.length-1?bEnd:bStart+(i+1)*step).toFixed(1)), en:enTxt, ml:mlTxt };
       });
 
       const pops = []; let lastEnd = bStart;
       parts.forEach((ln,i)=>{
-        let cur = Math.max(bStart+i*step+0.3, lastEnd+0.6);
+        let cur = Math.max(bStart+i*step+0.4, lastEnd+2.2);
         for (const p of PATTERNS) {
           const m = ln.match(p.re);
-          if (m && cur < bEnd-2.5) {
-            const st=Number(cur.toFixed(1)), en=Number(Math.min(bEnd,st+4.5).toFixed(1));
+          if (m && cur < bEnd-3.0) {
+            const st=Number(cur.toFixed(1)), en=Number(Math.min(bEnd,st+4.8).toFixed(1));
             pops.push(makePop(p.type, m[1]||"", st, en));
-            cur=en+0.6; lastEnd=en;
+            cur=en+2.2; lastEnd=en;
           }
         }
       });
       state.popups = pops.slice(0,24);
-      state.overlayBanner = hasMl ? parts[0].slice(0,56) : `${state.property.bhk} • ${Number(state.property.sqft).toLocaleString()} Sq.Ft. • ${priceShort()}`;
+      state.overlayBanner = `${state.property.bhk} • ${Number(state.property.sqft).toLocaleString()} Sq.Ft. • ${priceShort()}`;
       $("overlayBannerInput").value = state.overlayBanner;
       state.capLang = "both"; $("capLangSelect").value = "both";
 
@@ -1409,7 +1425,13 @@
       const step = dur >= 180 ? 30 : dur >= 60 ? 15 : 5;
       for (let t = 0; t <= dur; t += step) {
         const tk = document.createElement("div"); tk.className = "tl-tick";
-        tk.style.left = `${(t/dur)*100}%`; tk.textContent = fmtTime(t);
+        if (t >= dur) {
+          tk.style.right = "0"; tk.style.borderLeft = "none"; tk.style.borderRight = "1px solid var(--border-strong)";
+          tk.style.paddingLeft = "0"; tk.style.paddingRight = "4px";
+        } else {
+          tk.style.left = `${(t/dur)*100}%`;
+        }
+        tk.textContent = fmtTime(t);
         ruler.appendChild(tk);
       }
       state.clips.forEach((cl, i) => {
@@ -1417,7 +1439,7 @@
         const en = Math.min(dur, cl.end);
         const b = document.createElement("div");
         b.className = `tl-block video${cl.keep?"":" cut"}${i===state.selectedClipIdx?" selected":""}`;
-        b.style.left = `${(cl.start/dur)*100}%`; b.style.width = `${Math.max(1.5, ((en-cl.start)/dur)*100)}%`;
+        b.style.left = `${(cl.start/dur)*100}%`; b.style.width = `${Math.max(1.2, ((en-cl.start)/dur)*100)}%`;
         b.textContent = cl.label;
         b.addEventListener("click", (e)=>{ e.stopPropagation(); state.selectedClipIdx=i; seekTo(cl.start+0.1); renderTimeline(); });
         vLane.appendChild(b);
@@ -1425,15 +1447,23 @@
       state.captions.forEach(c => {
         if (c.start >= dur) return;
         const b = document.createElement("div"); b.className = "tl-block cap";
-        b.style.left = `${(c.start/dur)*100}%`; b.style.width = `${Math.max(1.5, ((Math.min(dur,c.end)-c.start)/dur)*100)}%`;
+        b.style.left = `${(c.start/dur)*100}%`; b.style.width = `${Math.max(1.2, ((Math.min(dur,c.end)-c.start)/dur)*100)}%`;
         b.textContent = (c.ml || c.en || "").slice(0,22);
         b.addEventListener("click", (e)=>{ e.stopPropagation(); seekTo(c.start+0.3); switchTool("subtitles"); });
         cLane.appendChild(b);
       });
-      state.popups.forEach(p => {
+      let prevRight = 0;
+      [...state.popups].sort((a,b)=>a.start-b.start).forEach(p => {
         if (p.start >= dur) return;
+        const startPct = Math.max(prevRight + 0.15, (p.start/dur)*100);
+        const rawW = ((Math.min(dur,p.end)-p.start)/dur)*100;
+        const widthPct = Math.max(1.5, Math.min(100 - startPct, rawW));
+        if (startPct >= 99) return;
+        prevRight = startPct + widthPct;
         const b = document.createElement("div"); b.className = "tl-block pop";
-        b.style.left = `${(p.start/dur)*100}%`; b.style.width = `${Math.max(2.2, ((Math.min(dur,p.end)-p.start)/dur)*100)}%`;
+        b.style.left = `${startPct}%`; b.style.width = `${widthPct}%`;
+        b.style.padding = "0 4px";
+        b.title = `${fmtTime(p.start)} • ${p.title}`;
         b.textContent = p.title;
         b.addEventListener("click", (e)=>{ e.stopPropagation(); seekTo(p.start+(p.end-p.start)*0.58); });
         pLane.appendChild(b);
@@ -1672,7 +1702,7 @@
 
     // ===== EVENTS =====
     document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>switchTool(b.dataset.tool));
-    document.querySelectorAll("[data-format]").forEach(b=>b.onclick=()=>{ state.format=b.dataset.format; syncSeg("[data-format]",state.format); if(state.playTime>maxDur()) state.playTime=0; renderTimeline(); drawFrame(state.playTime); toast(state.format==="9:16"?"9:16 Short (max 2 min)":"16:9 YouTube Video (5 min avg)"); });
+    document.querySelectorAll("[data-format]").forEach(b=>b.onclick=()=>{ state.format=b.dataset.format; syncSeg("[data-format]",state.format); if(state.usingDemo) $("mediaPill").textContent=state.format==="9:16"?"Sample 2m Short":"Sample 5m Tour"; if(state.playTime>maxDur()) state.playTime=0; renderTimeline(); drawFrame(state.playTime); toast(state.format==="9:16"?"9:16 Short (max 2 min)":"16:9 YouTube Video (5 min avg)"); });
     document.querySelectorAll("[data-style]").forEach(b=>b.onclick=()=>{ state.styleKey=b.dataset.style; syncSeg("[data-style]",state.styleKey); drawFrame(state.playTime); renderThumb(); toast(`Style: ${STYLES[state.styleKey].name}`); });
     document.querySelectorAll("[data-speech-lang]").forEach(b=>b.onclick=()=>{ state.speechLang=b.dataset.speechLang; syncSeg("[data-speech-lang]",state.speechLang); });
     document.querySelectorAll("[data-script-lang]").forEach(b=>b.onclick=()=>{ state.scriptLang=b.dataset.scriptLang; syncSeg("[data-script-lang]",state.scriptLang); genScripts(); });
